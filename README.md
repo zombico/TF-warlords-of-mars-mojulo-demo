@@ -1,40 +1,71 @@
 # Terraformers: Warlords of Mars
 
-**Play it:** https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/ (GitHub Pages serves this folder as it is)
+[![Terraformers: Warlords of Mars](media/cover.jpg)](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)
 
-A standalone playable game exported from [mojulo](https://github.com/zombico/mojulo) — recipes, not renders: `recipe/` is the sovereign source, everything else is its deterministic derived render.
+**▶ Play it in your browser: https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/**
 
-## Provenance
+A mech game set in the asteroid belt. You are the company's rookie frame pilot: you fly a boosting, quick-dodging
+assault frame alongside Cole, your wingman, while the Iron Rose pushes rocks home with its Roman Candles and Rock Hydra
+comes for the same rocks. This is the prologue, two chapters long.
 
-- game ref: `sk_py0pw5ufz7-game`
-- manifest sha256/16: `1e0477d5af17fdbf`
-- levels: 2 minted level worlds (one `recipe/<ref>.json` each)
+- **Chapter 1 · The Survey.** Learn the frame at the first beacon, scan three rocks, fight off Rock Hydra's drones and
+  its heavy frame, then set the candles down and light them.
+- **Chapter 2 · The Escort.** Defend the burning candles on a broken crag through waves of drones and spider bots, bring
+  down a roaming patrol ship by its lift pods, then face the frame that got away from Cole, and its partner, two on two.
 
-## How to play
+Made with [mojulo](https://github.com/zombico/mojulo), every level built from a small recipe.
 
-Serve this folder with any static server and open `game.html`:
+## Screenshots
+
+**The holo briefing.** Before the Escort, the table shows the crag and what's known: the candles, and a patrol ship on
+the Iron Rose's six.
+
+![The holo briefing on the crag](media/briefing.jpg)
+
+**The candles on the crag.** Two Roman Candles burning in the middle of the rock, the spurs round them your cover.
+
+![The candles burning on the crag](media/field.jpg)
+
+**The title.** Nothing loads until you press start.
+
+![The title screen](media/title.jpg)
+
+## Controls
+
+| | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Move | W A S D | left stick |
+| Aim | mouse (click to capture) | right stick |
+| Boost (held) | Shift | left stick press |
+| Quick boost | C | east (B / ○) |
+| Assault boost | X | north (Y / △) |
+| Jump, hold to climb | Space | south (A / ✕) |
+| Right hand, left hand | left click, right click | right trigger, left trigger |
+| Shoulders: left, right | Q, E | left bumper, right bumper |
+| Kick | F | right stick press |
+| Blade | R | west (X / □) |
+
+Ballistic rounds build up an enemy frame's stagger bar; when it breaks, the frame reels for two seconds. Make them count.
+
+## Playing it locally
+
+The game is a static folder. Serve it with any static server and open `game.html`:
 
 ```bash
-npx serve .        # or: python3 -m http.server
+python3 -m http.server
 ```
 
-GitHub Pages works as-is (the folder has zero EXTERNAL dependencies — no CDN).
-Level pages fetch the shared rigged-figure bank from `assets/figures/` within
-this folder (hoisted out of each page so no file tops static hosts' size
-limits, and the browser caches the suits across levels) — so the folder needs
-an HTTP server; opening `game.html` via `file://` will not load levels.
+Opening `game.html` straight from disk (`file://`) won't load the levels: each level fetches the shared figure files
+from `assets/figures/`, which a browser only allows over HTTP. The first visit downloads about 20 MB for Chapter 1; the
+figures are cached after that.
 
-## How to re-mint
+## What's in the folder
 
-On any host running mojulo, the recipes under `recipe/` reproduce this artifact:
-each `recipe/<ref>.json` is a world manifest (`compose_world` + its `game:`
-channel mints the level), and `recipe/game.json` is the game manifest
-(`create_game` promotes the levels back into this shell). Same recipes → the
-same game, byte-for-byte where it matters.
+- `game.html`: the game: its title, menus, loading screen and results.
+- `levels/`: the two chapters, one page each.
+- `assets/`: the shared figure files and the menu music.
+- `recipe/`: the recipes. On any host running mojulo, each `recipe/<ref>.json` mints its level again
+  (`compose_world`), and `recipe/game.json` the game (`create_game`).
+- `media/`: the images on this page.
 
-## Files
-
-- `game.html` — 410 KB
-- `recipe/` — 3 files, 800 KB
-- `assets/` — 20 files, 13 MB
-- `levels/` — 2 files, 42 MB
+Game ref `sk_py0pw5ufz7-game`.
