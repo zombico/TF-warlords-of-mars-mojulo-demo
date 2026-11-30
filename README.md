@@ -1,6 +1,6 @@
 # Terraformers: Warlords of Mars
 
-[![Terraformers: Warlords of Mars](media/cover.jpg)](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)
+[![Terraformers: Warlords of Mars](media/banner.jpg)](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)
 
 **▶ Play it in your browser: https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/**
 
