@@ -1,6 +1,6 @@
 # Terraformers: Warlords of Mars
 
-**Play it:** https://zombico.github.io/tf-warlords-of-mars-mojulo-demo/ (GitHub Pages serves this folder as it is)
+**Play it:** https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/ (GitHub Pages serves this folder as it is)
 
 A standalone playable game exported from [mojulo](https://github.com/zombico/mojulo) — recipes, not renders: `recipe/` is the sovereign source, everything else is its deterministic derived render.
 
