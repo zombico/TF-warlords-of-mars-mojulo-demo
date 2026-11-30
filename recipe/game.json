@@ -14,6 +14,14 @@
       {
         "name": "hangar",
         "kind": "flags"
+      },
+      {
+        "name": "parts",
+        "kind": "inventory"
+      },
+      {
+        "name": "wallet",
+        "kind": "inventory"
       }
     ]
   },
@@ -27,6 +35,13 @@
       "ref": "sk_py0pw5ufz7-level-escort-0",
       "gate": {
         "completed": "sk_py0pw5ufz7-level-survey-0"
+      }
+    },
+    {
+      "title": "Bloomquarry",
+      "ref": "sk_py0pw5ufz7-level-bloomquarry-0",
+      "gate": {
+        "completed": "sk_py0pw5ufz7-level-escort-0"
       }
     }
   ],

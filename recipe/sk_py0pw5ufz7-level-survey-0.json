@@ -14429,6 +14429,22 @@
         "slice": "hangar"
       }
     ],
+    "wins": [
+      {
+        "type": "grant",
+        "slice": "wallet",
+        "item": "usd",
+        "count": 40000
+      }
+    ],
+    "produces": {
+      "events": [
+        {
+          "type": "grant",
+          "slice": "wallet"
+        }
+      ]
+    },
     "title": "Terraformers: Warlords of Mars",
     "name": "The Survey",
     "noun": "Mission",
