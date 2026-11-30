@@ -1,0 +1,91 @@
+{
+  "kind": "game",
+  "title": "Terraformers: Warlords of Mars",
+  "store": {
+    "slices": [
+      {
+        "name": "hero",
+        "kind": "character"
+      },
+      {
+        "name": "campaign",
+        "kind": "progression"
+      },
+      {
+        "name": "hangar",
+        "kind": "flags"
+      }
+    ]
+  },
+  "levels": [
+    {
+      "title": "The Survey",
+      "ref": "sk_py0pw5ufz7-level-survey-0"
+    },
+    {
+      "title": "The Escort",
+      "ref": "sk_py0pw5ufz7-level-escort-0",
+      "gate": {
+        "completed": "sk_py0pw5ufz7-level-survey-0"
+      }
+    }
+  ],
+  "theme": {
+    "bg": "#051119",
+    "panel": "#091a24",
+    "line": "#234456",
+    "ink": "#fbf0df",
+    "accent": "#42aadd",
+    "accent2": "#99bfff"
+  },
+  "shell": "play",
+  "ui": {
+    "theme": {
+      "from": "modern",
+      "name": "Field",
+      "tokens": {
+        "ink": "#fbf0df",
+        "panel": "#091a24",
+        "line": "#234456",
+        "accent": "#42aadd",
+        "accent2": "#99bfff"
+      },
+      "frame": "hairline",
+      "corner": "square",
+      "plate": "flat",
+      "focus": "bar",
+      "motion": "ease",
+      "fills": "solid",
+      "scale": "compact",
+      "case": "none",
+      "halo": "shadow",
+      "slant": "none",
+      "transition": "fade",
+      "backdrop": "dim",
+      "material": "none",
+      "backing": "none",
+      "crest": "none",
+      "breakout": "none",
+      "overlay": "none",
+      "stage": "none",
+      "ornaments": [],
+      "hud": "panel"
+    }
+  },
+  "front": {
+    "tagline": "The belt's rocks, pushed home by the company's frames",
+    "menu": [
+      "continue",
+      "play",
+      "levels",
+      "options"
+    ],
+    "end": {
+      "text": "End of the prologue"
+    }
+  },
+  "music": {
+    "menu": "sk_py0pw5ufz7-cue-menu"
+  },
+  "contractVersion": 1
+}
