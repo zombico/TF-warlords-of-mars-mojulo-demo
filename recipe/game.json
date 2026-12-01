@@ -43,6 +43,13 @@
       "gate": {
         "completed": "sk_py0pw5ufz7-level-escort-0"
       }
+    },
+    {
+      "title": "X2-A78",
+      "ref": "sk_py0pw5ufz7-level-prospect-0",
+      "gate": {
+        "completed": "sk_py0pw5ufz7-level-bloomquarry-0"
+      }
     }
   ],
   "theme": {

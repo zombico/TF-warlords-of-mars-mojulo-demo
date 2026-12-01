@@ -6,7 +6,7 @@
 
 A mech game set in the asteroid belt. You are the company's rookie frame pilot: you fly a boosting, quick-dodging
 assault frame alongside Cole, your wingman, while the Iron Rose pushes rocks home with its Roman Candles and Rock Hydra
-comes for the same rocks. This is the prologue, three chapters long.
+comes for the same rocks. This is the prologue, four chapters long.
 
 - **Chapter 1 · The Survey.** Learn the frame at the first beacon, scan three rocks, fight off Rock Hydra's drones and
   its heavy frame, then set the candles down and light them.
@@ -15,6 +15,8 @@ comes for the same rocks. This is the prologue, three chapters long.
 - **Chapter 3 · Bloomquarry.** The Iron Rose docks at the company's station outside Mars's orbit, where a mass driver
   throws broken rock down to Mars. Your pay for the first two jobs is in: spend it in the yard's shop and fit your frame
   in the hangar.
+- **Chapter 4 · X2-A78.** The patrol's trajectory points to Rock Hydra's own prospect, where scouts report a mobile
+  refinery. The briefing shows what they saw; capture the refinery intact. It has other ideas: fortress mode.
 
 Each mission pays. Between missions, the hangar is where you buy parts and fit them: a part you don't own shows its
 price, and buying it fits it at once.
@@ -68,7 +70,7 @@ figures are cached after that.
 ## What's in the folder
 
 - `game.html`: the game: its title, menus, loading screen and results.
-- `levels/`: the three chapters, one page each.
+- `levels/`: the four chapters, one page each.
 - `assets/`: the shared figure files and the menu music.
 - `recipe/`: the recipes. On any host running mojulo, each `recipe/<ref>.json` mints its level again
   (`compose_world`), and `recipe/game.json` the game (`create_game`).

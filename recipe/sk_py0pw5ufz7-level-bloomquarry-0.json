@@ -11147,6 +11147,57 @@
           },
           {
             "shot": {
+              "frame": "corner",
+              "on": [
+                "breaker",
+                "rock"
+              ],
+              "yaw": 40,
+              "move": "hold",
+              "far": 1.1
+            }
+          },
+          {
+            "do": [
+              {
+                "puff": {
+                  "at": "breaker",
+                  "is": "sparks"
+                }
+              },
+              {
+                "puff": {
+                  "at": "breaker2",
+                  "is": "sparks"
+                }
+              }
+            ]
+          },
+          {
+            "line": {
+              "who": "okafor",
+              "say": "Breakers are on your rock already. She'll be chunks by the end of the shift, and on her way to Mars by the next."
+            }
+          },
+          {
+            "shot": {
+              "frame": "corner",
+              "on": [
+                "cradle"
+              ],
+              "yaw": 17,
+              "move": "push",
+              "far": 0.9
+            }
+          },
+          {
+            "line": {
+              "who": "quattro",
+              "say": "Analysis on that Hydra patrol's trajectory is back. It wasn't wandering: it was running a line home, to their own prospect. Asteroid X2-A78."
+            }
+          },
+          {
+            "shot": {
               "frame": "low",
               "on": [
                 "player"
@@ -11163,13 +11214,19 @@
           {
             "line": {
               "who": "okafor",
-              "say": "My shelf's open. Anything on it, buy it and fit it before you go out. Pick a slot: what you don't own shows its price."
+              "say": "Your frames are rearmed and topped up. My shelf's open: anything on it, buy it and fit it before you go out. Pick a slot: what you don't own shows its price."
             }
           },
           {
             "line": {
               "who": "cole",
               "say": "First pay, rookie. Spend it on something that shoots."
+            }
+          },
+          {
+            "line": {
+              "who": "quattro",
+              "say": "Fit out. When you are done, the holo table: we are going to have a look at X2-A78."
             }
           }
         ]
