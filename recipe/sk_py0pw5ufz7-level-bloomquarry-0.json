@@ -109,7 +109,7 @@
       "seed": 1147263410
     }
   },
-  "title": "Terraformers: Warlords of Mars · Bloomquarry",
+  "title": "Warlords of Mars · Bloomquarry",
   "figures": {
     "frame-vanguard": {
       "assault": {
@@ -11358,7 +11358,7 @@
         }
       ]
     },
-    "title": "Terraformers: Warlords of Mars",
+    "title": "Warlords of Mars",
     "name": "Bloomquarry",
     "noun": "Mission",
     "look": {
@@ -11371,7 +11371,6 @@
     },
     "opening": {
       "title": "Warlords of Mars",
-      "kicker": "Terraformers",
       "chapter": {
         "label": "Chapter 3",
         "name": "Bloomquarry"

@@ -109,7 +109,7 @@
       "seed": 1281471290
     }
   },
-  "title": "Terraformers: Warlords of Mars · The Survey",
+  "title": "Warlords of Mars · The Survey",
   "figures": {
     "frame-vanguard": {
       "assault": {
@@ -14445,7 +14445,7 @@
         }
       ]
     },
-    "title": "Terraformers: Warlords of Mars",
+    "title": "Warlords of Mars",
     "name": "The Survey",
     "noun": "Mission",
     "look": {
@@ -14458,7 +14458,6 @@
     },
     "opening": {
       "title": "Warlords of Mars",
-      "kicker": "Terraformers",
       "chapter": {
         "label": "Chapter 1",
         "name": "The Survey"

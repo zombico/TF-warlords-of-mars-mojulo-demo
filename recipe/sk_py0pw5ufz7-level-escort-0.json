@@ -109,7 +109,7 @@
       "seed": 36705458
     }
   },
-  "title": "Terraformers: Warlords of Mars · The Escort",
+  "title": "Warlords of Mars · The Escort",
   "figures": {
     "frame-vanguard": {
       "assault": {
@@ -25120,7 +25120,7 @@
         }
       ]
     },
-    "title": "Terraformers: Warlords of Mars",
+    "title": "Warlords of Mars",
     "name": "The Escort",
     "noun": "Mission",
     "look": {
@@ -25133,7 +25133,6 @@
     },
     "opening": {
       "title": "Warlords of Mars",
-      "kicker": "Terraformers",
       "chapter": {
         "label": "Chapter 2",
         "name": "The Escort"

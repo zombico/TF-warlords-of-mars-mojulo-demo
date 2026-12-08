@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terraformers: Warlords of Mars · Bloomquarry</title>
+<title>Warlords of Mars · Bloomquarry</title>
 <style>
   :root{color-scheme:dark}
   body{margin:0;background:#0b1220;color:#cfe3ff;font:13px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
@@ -25794,7 +25794,7 @@ const _freezeRaw = new URLSearchParams(location.search).get('t');
 const _freeze = _freezeRaw !== null && Number.isFinite(+_freezeRaw) ? +_freezeRaw : null;
 const _capture = false;
 // ---- game channel (level contract bridge, opt-in) ----
-const __GAME = {"levelRef":"sk_py0pw5ufz7-level-bloomquarry-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:dock","text":"Docking at Bloomquarry"},{"id":"t2","kind":"act","on":"garage:sortie","text":"Fit your frame in the hangar"}],"say":"line","quiet":true},{"kind":"fail-on-death","of":"body"}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"},{"slice":"parts"},{"slice":"wallet"}],"produces":{"events":[{"type":"setFlag","slice":"hangar"},{"type":"consume","slice":"wallet"},{"type":"grant","slice":"parts"}],"results":["success","fail","abort"]},"title":"Terraformers: Warlords of Mars","name":"Bloomquarry","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","kicker":"Terraformers","chapter":{"label":"Chapter 3","name":"Bloomquarry"}},"on":{"objectives:done":{"end":"success"},"dead":{"end":"fail"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"}],"presets":{"default":{}}};
+const __GAME = {"levelRef":"sk_py0pw5ufz7-level-bloomquarry-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:dock","text":"Docking at Bloomquarry"},{"id":"t2","kind":"act","on":"garage:sortie","text":"Fit your frame in the hangar"}],"say":"line","quiet":true},{"kind":"fail-on-death","of":"body"}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"},{"slice":"parts"},{"slice":"wallet"}],"produces":{"events":[{"type":"setFlag","slice":"hangar"},{"type":"consume","slice":"wallet"},{"type":"grant","slice":"parts"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"Bloomquarry","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 3","name":"Bloomquarry"}},"on":{"objectives:done":{"end":"success"},"dead":{"end":"fail"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"}],"presets":{"default":{}}};
 (function () {
   function __scLook(el) {
     const L = (__GAME && __GAME.look) || {}, hex = /^#[0-9a-fA-F]{6}$/, v = (k, d) => (typeof L[k] === 'string' && hex.test(L[k]) ? L[k] : d);

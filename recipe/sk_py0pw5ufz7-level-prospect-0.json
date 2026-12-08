@@ -109,7 +109,7 @@
       "seed": 1799423841
     }
   },
-  "title": "Terraformers: Warlords of Mars · X2-A78",
+  "title": "Warlords of Mars · X2-A78",
   "figures": {
     "frame-vanguard": {
       "assault": {
@@ -22619,7 +22619,7 @@
         }
       ]
     },
-    "title": "Terraformers: Warlords of Mars",
+    "title": "Warlords of Mars",
     "name": "X2-A78",
     "noun": "Mission",
     "look": {
@@ -22632,7 +22632,6 @@
     },
     "opening": {
       "title": "Warlords of Mars",
-      "kicker": "Terraformers",
       "chapter": {
         "label": "Chapter 4",
         "name": "X2-A78"
