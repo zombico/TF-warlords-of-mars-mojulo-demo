@@ -16,16 +16,16 @@
   },
   "art": {
     "screen.levels": {
-      "image": "assets/ui/belt.webp"
+      "image": "assets/ui/sunrise.webp"
     },
     "screen.options": {
-      "image": "assets/ui/belt.webp"
+      "image": "assets/ui/bloomquarry.webp"
     },
     "screen.end": {
-      "image": "assets/ui/belt.webp"
+      "image": "assets/ui/sunrise.webp"
     },
     "screen.result": {
-      "image": "assets/ui/belt.webp"
+      "image": "assets/ui/escort.webp"
     },
     "screen.credits": {
       "image": "assets/ui/belt.webp"
@@ -57,6 +57,42 @@
         0.5,
         0.4
       ]
+    },
+    "preview.sk_py0pw5ufz7-level-survey-0": {
+      "image": "assets/ui/belt.webp",
+      "focus": [
+        0.66,
+        0.4
+      ]
+    },
+    "preview.sk_py0pw5ufz7-level-escort-0": {
+      "image": "assets/ui/escort.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "preview.sk_py0pw5ufz7-level-bloomquarry-0": {
+      "image": "assets/ui/bloomquarry.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "preview.sk_py0pw5ufz7-level-prospect-0": {
+      "image": "assets/ui/refinery.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
     }
+  },
+  "words": {
+    "levels": "Mission board",
+    "options": "Systems",
+    "about.sk_py0pw5ufz7-level-survey-0": "Scan three rocks and set the Roman Candles with Cole.",
+    "about.sk_py0pw5ufz7-level-escort-0": "Keep the Candles burning as the Iron Rose moves the tow.",
+    "about.sk_py0pw5ufz7-level-bloomquarry-0": "Spend your pay and refit the frame at the company yard.",
+    "about.sk_py0pw5ufz7-level-prospect-0": "Find Rock Hydra’s mobile refinery and bring it back intact."
   }
 }

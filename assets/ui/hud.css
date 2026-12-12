@@ -1,0 +1,14 @@
+/* Frame instruments and radio. Keep the live reticle, placement and meter values. */
+#moj-mana-hud .mana-region[data-variant=scrim]:has(.mana-counter,.mana-bar),
+#moj-mana-talk .mana-window {
+  background:linear-gradient(110deg,#04101deb,#112330c9);
+  border-left:3px solid #ff753b;
+  box-shadow:inset 0 1px #8dc9e555,0 2px 12px #02091155;
+  color:#fff5de;
+  font-family:"Courier New",monospace;
+  padding:.36em .65em;
+}
+#moj-mana-hud .mana-counter {font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em}
+#moj-mana-hud .mana-counter .mana-label,#moj-mana-talk .mana-title {color:#ffad72;text-transform:uppercase;letter-spacing:.08em}
+#moj-mana-hud .mana-region .mana-track i {background-image:repeating-linear-gradient(90deg,transparent 0 13px,#08131d 13px 15px)}
+#moj-mana-talk .mana-window {border-top:1px solid #ff753b}
