@@ -1,0 +1,62 @@
+{
+  "direction": {
+    "style": "terminal",
+    "focus": [
+      0.63,
+      0.43
+    ]
+  },
+  "background": "assets/ui/belt.webp",
+  "titleArt": {
+    "locales": {
+      "en": "assets/ui/title.webp"
+    },
+    "effect": "sheen",
+    "entrance": "impact"
+  },
+  "art": {
+    "screen.levels": {
+      "image": "assets/ui/belt.webp"
+    },
+    "screen.options": {
+      "image": "assets/ui/belt.webp"
+    },
+    "screen.end": {
+      "image": "assets/ui/belt.webp"
+    },
+    "screen.result": {
+      "image": "assets/ui/belt.webp"
+    },
+    "screen.credits": {
+      "image": "assets/ui/belt.webp"
+    },
+    "loading.sk_py0pw5ufz7-level-survey-0": {
+      "image": "assets/ui/belt.webp",
+      "focus": [
+        0.66,
+        0.4
+      ]
+    },
+    "loading.sk_py0pw5ufz7-level-escort-0": {
+      "image": "assets/ui/escort.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "loading.sk_py0pw5ufz7-level-bloomquarry-0": {
+      "image": "assets/ui/bloomquarry.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    "loading.sk_py0pw5ufz7-level-prospect-0": {
+      "image": "assets/ui/refinery.webp",
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  }
+}
