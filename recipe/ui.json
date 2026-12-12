@@ -2,11 +2,11 @@
   "direction": {
     "style": "terminal",
     "focus": [
-      0.63,
+      0.69,
       0.43
     ]
   },
-  "background": "assets/ui/belt.webp",
+  "background": "assets/ui/sunrise.webp",
   "titleArt": {
     "locales": {
       "en": "assets/ui/title.webp"

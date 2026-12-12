@@ -24,4 +24,13 @@ const next = config(html);
 for (const key of ['levels', 'links', 'flow', 'screens', 'stingers', 'wire']) assert.deepEqual(next[key], c[key], key);
 assert.deepEqual(next.manifest.store, c.manifest.store);
 assert.ok(html.includes('assets/ui/title.webp') && html.includes('mana-scenery'));
-writeFileSync('game.html', html.replace(/^ +$/gm, ''));
+// Fit the sunrise and the Vanguard between the logo and controls on narrow displays.
+const portrait = `@media (max-aspect-ratio: 4/5) {
+  #stage .st-ground.pic {
+    background:linear-gradient(180deg,#050709 20%,transparent 28% 62%,#050709 80%),
+      var(--st-pic) 88% 50% / auto 60% no-repeat #050709;
+    background-position:center,88% 50% !important;
+  }
+  body[data-screen=title] #mana .mana-screen>.mana-stack {top:69%;max-height:23%}
+}`;
+writeFileSync('game.html', html.replace('</style>', portrait + '</style>').replace(/^ +$/gm, ''));
