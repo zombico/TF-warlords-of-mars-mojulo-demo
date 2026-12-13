@@ -1,42 +1,37 @@
 # Warlords of Mars
 
-[![Warlords of Mars](media/banner.jpg)](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)
+[![The Vanguard watching the sun rise over Mars. Play Warlords of Mars.](media/mars-sunrise.jpg)](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)
 
-**▶ Play it in your browser: https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/**
+**[Play in your browser](https://zombico.github.io/TF-warlords-of-mars-mojulo-demo/)** · [Controls](#controls) · [Run locally](#playing-it-locally)
 
-A mech game set in the asteroid belt. You are the company's rookie frame pilot: you fly a boosting, quick-dodging
-assault frame alongside Cole, your wingman, while the Iron Rose pushes rocks home with its Roman Candles and Rock Hydra
-comes for the same rocks. This is the prologue, four chapters long.
+Your first job is to find three good rocks.
 
-- **Chapter 1 · The Survey.** Learn the frame at the first beacon, scan three rocks, fight off Rock Hydra's drones and
-  its heavy frame, then set the candles down and light them.
-- **Chapter 2 · The Escort.** Defend the burning candles on a broken crag through waves of drones and spider bots, bring
-  down a roaming patrol ship by its lift pods, then face the frame that got away from Cole, and its partner, two on two.
-- **Chapter 3 · Bloomquarry.** The Iron Rose docks at the company's station outside Mars's orbit, where a mass driver
-  throws broken rock down to Mars. Your pay for the first two jobs is in: spend it in the yard's shop and fit your frame
-  in the hangar.
-- **Chapter 4 · X2-A78.** The patrol's trajectory points to Rock Hydra's own prospect, where scouts report a mobile
-  refinery. The briefing shows what they saw; capture the refinery intact. It has other ideas: fortress mode.
+Out in the asteroid belt, you and your wingman Cole pilot mining frames for the Iron Rose. You scan the asteroids and light the Roman Candles that push the ore toward Mars. At Bloomquarry, a mass driver sends the broken rock down to the surface for recovery. Rock Hydra wants your claim.
 
-Each mission pays. Between missions, the hangar is where you buy parts and fit them: a part you don't own shows its
-price, and buying it fits it at once.
+Choose **Start** to fly your first survey or open the **Mission board** to preview the four chapters. You can play with a gamepad or a keyboard and mouse.
 
-Made with [mojulo](https://github.com/zombico/mojulo), every level built from a small recipe.
+## The prologue
 
-## Screenshots
+![The mission board with The Survey selected and all four chapters listed](media/mission-board.jpg)
 
-**The holo briefing.** Before the Escort, the table shows the crag and what's known: the candles, and a patrol ship on
-the Iron Rose's six.
+| Chapter | Assignment |
+| --- | --- |
+| **01 · The Survey** | Learn to boost and dodge at the beacon. Scan three rocks, clear Rock Hydra’s drones and light the Candles with Cole. |
+| **02 · The Escort** | Keep the Candles burning while the Iron Rose moves the tow. Take out the patrol ship’s lift pods, then back Cole in a two-on-two frame fight. |
+| **03 · Bloomquarry** | Dock at the company yard near Mars. Spend your pay on parts and refit your frame in the hangar. |
+| **04 · X2-A78** | Follow the patrol’s trail to a mobile refinery. Capture it intact, even after it switches to fortress mode. |
 
-![The holo briefing on the crag](media/briefing.jpg)
+**Hangar tip.** Buying a part fits it immediately. Check the price on any part you don’t own before you commit.
 
-**The candles on the crag.** Two Roman Candles burning in the middle of the rock, the spurs round them your cover.
+## From the belt to Mars
 
-![The candles burning on the crag](media/field.jpg)
+| Approaching the survey site | The Escort briefing |
+| --- | --- |
+| ![The Vanguard flies among asteroids as The Survey loads](media/survey-loading.jpg) | ![The holographic map shows the crag and the approaching patrol](media/briefing.jpg) |
 
-**The title.** Nothing loads until you press start.
+![Two Roman Candles burning on the crag during The Escort](media/field.jpg)
 
-![The title screen](media/title.jpg)
+The two violet plumes mark the Candles. Use the rock spurs for cover while you defend them.
 
 ## Controls
 
@@ -49,34 +44,29 @@ the Iron Rose's six.
 | Assault boost | X | north (Y / △) |
 | Jump, hold to climb | Space | south (A / ✕) |
 | Right hand, left hand | left click, right click | right trigger, left trigger |
-| Shoulders: left, right | Q, E | left bumper, right bumper |
+| Left and right shoulders | Q, E | left bumper, right bumper |
 | Kick | F | right stick press |
 | Blade | R | west (X / □) |
 
-Ballistic rounds build up an enemy frame's stagger bar; when it breaks, the frame reels for two seconds. Make them count.
+Ballistic rounds fill an enemy frame’s stagger bar. When it breaks, you have two seconds to follow up.
 
 ## Playing it locally
 
-The game is a static folder. Serve it with any static server and open `game.html`:
+From the repository root, start a local server and open [the game](http://localhost:8000/game.html).
 
 ```bash
 python3 -m http.server
 ```
 
-Opening `game.html` straight from disk (`file://`) won't load the levels: each level fetches the shared figure files
+Opening `game.html` straight from disk (`file://`) won't load the levels. Each level fetches the shared figure files
 from `assets/figures/`, which a browser only allows over HTTP. The first visit downloads about 20 MB for Chapter 1; the
 figures are cached after that.
 
-## What's in the folder
+## Built with [Mojulo](https://github.com/zombico/mojulo)
 
-- `game.html`: the game: its title, menus, loading screen and results.
-- `levels/`: the four chapters, one page each.
-- `assets/`: the shared figure files and the menu music.
-- `recipe/`: the recipes. On any host running mojulo, each `recipe/<ref>.json` mints its level again
-  (`compose_world`), and `recipe/game.json` the game (`create_game`).
-- `media/`: the images on this page.
-
-Game ref `sk_py0pw5ufz7-game`.
+- [game.html](game.html) runs the menus, loading screens and results. [levels/](levels/) contains one playable page per chapter.
+- [assets/](assets/) holds the shared figures, music and illustrated UI. [media/](media/) contains the screenshots above.
+- [recipe/](recipe/) holds the level recipes for `compose_world` and [game.json](recipe/game.json) for `create_game`. The game reference is `sk_py0pw5ufz7-game`.
 
 ### Rebuilding the illustrated menus
 
