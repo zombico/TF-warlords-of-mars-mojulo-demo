@@ -120,6 +120,16 @@
 .mana-root .mana-window .mana-window:not([data-variant=ghost]){border-width:var(--mana-rule-w);border-radius:calc(var(--mana-radius) * .6);padding:calc(9 * var(--mana-du)) calc(12 * var(--mana-du))}
 .mana-root .mana-window[data-variant=inset]{border-style:dashed}
 .mana-root .mana-window[data-variant=ghost]{background:transparent;border-color:transparent;padding:0}
+.mana-root .mana-window[data-variant=popup]{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:20;max-width:min(90%,calc(900 * var(--mana-du)));padding:calc(24 * var(--mana-du)) calc(48 * var(--mana-du));border-color:var(--mana-accent);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--mana-shade) 60%,transparent),0 0 calc(36 * var(--mana-du)) color-mix(in srgb,var(--mana-accent) 50%,transparent);animation:mana-popup calc(var(--mana-dur) * 1.6) cubic-bezier(.2,1.4,.4,1) both}
+.mana-root .mana-window[data-variant=popup]{min-width:min(90%,calc(560 * var(--mana-du)));text-align:start}
+.mana-root .mana-window[data-variant=popup]>.mana-stack>.mana-text[data-role=title]{color:var(--mana-accent);text-transform:var(--mana-case);letter-spacing:.06em;text-align:center}
+.mana-root .mana-each[data-dir=row]:has(>.mana-window .mana-portrait[data-size=xl]){gap:calc(18 * var(--mana-du));flex:1}
+.mana-root .mana-each[data-dir=row]>.mana-window:has(.mana-portrait[data-size=xl]){flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(calc(560 * var(--mana-du)),68vh);text-align:center}
+.mana-root .mana-each[data-dir=row]>.mana-window:has(.mana-portrait[data-size=xl]):not(:has(.mana-badge)){opacity:.4;filter:saturate(.5)}
+.mana-root .mana-each[data-dir=row]>.mana-window:has(.mana-badge){outline:var(--mana-rule-w) solid var(--mana-accent);box-shadow:0 0 calc(28 * var(--mana-du)) color-mix(in srgb,var(--mana-accent) 45%,transparent)}
+.mana-root .mana-each[data-dir=row]>.mana-window .mana-text[data-role=display]{font-size:calc(max(var(--mana-min), 48 * var(--mana-du)) * var(--mana-scale) * var(--mana-text));margin:0}
+.mana-root .mana-each[data-dir=row]>.mana-window .mana-portrait[data-size=xl] :is(.mana-art,.mana-ph){width:auto;height:min(calc(400 * var(--mana-du)),44vh);aspect-ratio:4/5;max-width:100%}
+@keyframes mana-popup{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
 .mana-root .mana-stack{display:flex;flex-direction:column;gap:calc(12 * var(--mana-du));min-width:0}
 .mana-root .mana-stack[data-dir=row]{flex-direction:row;align-items:center}
 .mana-root .mana-stack[data-fit=wrap]{flex-wrap:wrap}
@@ -174,6 +184,12 @@
 .mana-root .mana-more{font-size:calc(max(var(--mana-min), 18 * var(--mana-du)) * var(--mana-scale) * var(--mana-text));color:var(--mana-mid);text-align:center}
 .mana-root .mana-grid{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:calc(6 * var(--mana-du))}
 .mana-root .mana-cell{border:var(--mana-rule-w) solid var(--mana-soft);min-height:calc(51 * var(--mana-du));padding:calc(6 * var(--mana-du)) calc(9 * var(--mana-du)) calc(6 * var(--mana-du)) calc(calc(24 * var(--mana-du)) + var(--mana-mark) * calc(26 * var(--mana-du)));font-size:calc(max(var(--mana-min), 24 * var(--mana-du)) * var(--mana-scale) * var(--mana-text))}
+.mana-root .mana-grid[data-variant=halves]{gap:calc(18 * var(--mana-du));flex:1;min-height:0;align-items:stretch}
+.mana-root .mana-grid[data-variant=halves]>.mana-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(18 * var(--mana-du));min-height:min(calc(560 * var(--mana-du)),68vh);border-color:var(--mana-line);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--mana-accent2) 10%,transparent));opacity:.5;filter:saturate(.55);transition:opacity var(--mana-dur) var(--mana-ease),filter var(--mana-dur) var(--mana-ease),box-shadow var(--mana-dur) var(--mana-ease);text-align:center;cursor:pointer}
+.mana-root .mana-grid[data-variant=halves]>.mana-cell[data-st=focus]{opacity:1;filter:none;translate:none;color:var(--mana-ink);border-color:var(--mana-accent);background:linear-gradient(180deg,color-mix(in srgb,var(--mana-accent) 6%,transparent),color-mix(in srgb,var(--mana-accent) 20%,transparent));box-shadow:0 0 0 1px var(--mana-accent),0 0 calc(28 * var(--mana-du)) color-mix(in srgb,var(--mana-accent) 45%,transparent),inset 0 0 calc(40 * var(--mana-du)) color-mix(in srgb,var(--mana-accent) 18%,transparent)}
+.mana-root .mana-grid[data-variant=halves]>.mana-cell::before{content:none!important}
+.mana-root .mana-grid[data-variant=halves] .mana-portrait[data-size=xl] :is(.mana-art,.mana-ph){width:auto;height:min(calc(400 * var(--mana-du)),44vh);aspect-ratio:4/5;max-width:100%}
+.mana-root .mana-grid[data-variant=halves] .mana-text[data-role=display]{font-size:calc(max(var(--mana-min), 48 * var(--mana-du)) * var(--mana-scale) * var(--mana-text));margin:0}
 .mana-root .mana-tree{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(calc(165 * var(--mana-du)),1fr));gap:calc(28 * var(--mana-du))}
 .mana-root .mana-tier{display:flex;flex-direction:column;gap:calc(12 * var(--mana-du));justify-content:center}
 .mana-root .mana-node{border:var(--mana-rule-w) solid var(--mana-line);font-size:calc(max(var(--mana-min), 24 * var(--mana-du)) * var(--mana-scale) * var(--mana-text));background:var(--mana-paper)}
@@ -256,6 +272,10 @@
 .mana-root .mana-portrait[data-size=s] .mana-ph{width:calc(42 * var(--mana-du));height:calc(42 * var(--mana-du));font-size:calc(14 * var(--mana-du))}
 .mana-root .mana-portrait[data-size=l] .mana-ph{width:calc(126 * var(--mana-du));height:calc(126 * var(--mana-du));font-size:calc(27 * var(--mana-du))}
 .mana-root .mana-portrait[data-size=xl] .mana-ph{width:calc(290 * var(--mana-du));height:calc(440 * var(--mana-du));font-size:calc(54 * var(--mana-du))}
+.mana-root .mana-art{display:block;width:calc(120 * var(--mana-du));height:calc(150 * var(--mana-du));object-fit:cover;object-position:50% 30%;border:var(--mana-rule-w) solid var(--mana-line);border-radius:calc(var(--mana-radius)*.6);background:var(--mana-paper)}
+.mana-root .mana-portrait[data-size=s] .mana-art{width:calc(48 * var(--mana-du));height:calc(60 * var(--mana-du))}
+.mana-root .mana-portrait[data-size=l] .mana-art{width:calc(220 * var(--mana-du));height:calc(280 * var(--mana-du))}
+.mana-root .mana-portrait[data-size=xl] .mana-art{width:calc(290 * var(--mana-du));height:calc(440 * var(--mana-du))}
 .mana-root .mana-image{display:flex;align-items:flex-end;justify-content:center;border:var(--mana-rule-w) solid var(--mana-line);border-radius:calc(var(--mana-radius)*.6);background:linear-gradient(to top right,transparent calc(50% - .5px),var(--mana-soft) calc(50% - .5px),var(--mana-soft) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),var(--mana-soft) calc(50% - .5px),var(--mana-soft) calc(50% + .5px),transparent calc(50% + .5px)) var(--mana-paper);aspect-ratio:16/9;width:100%;padding:calc(6 * var(--mana-du))}
 .mana-root .mana-image[data-ratio=square]{aspect-ratio:1}
 .mana-root .mana-image[data-ratio=tall]{aspect-ratio:3/4}
@@ -332,6 +352,7 @@
 .mana-root .mana-map-shape[data-kind=building]{background:var(--mana-mid)}
 .mana-root .mana-map-shape[data-kind=lot]{background:color-mix(in srgb,var(--mana-soft) 55%,var(--mana-paper))}
 .mana-root .mana-map-shape[data-kind=turf]{background:color-mix(in srgb,var(--tint,var(--mana-accent)) 34%,transparent);outline:1px solid color-mix(in srgb,var(--tint,var(--mana-accent)) 70%,transparent);outline-offset:-1px;pointer-events:none}
+.mana-root .mana-map-shape[data-kind=route]{background:var(--mana-accent);border-radius:calc(2 * var(--mana-du));box-shadow:0 0 0 1px color-mix(in srgb,var(--mana-panel) 70%,transparent)}
 .mana-root .mana-map-shape[data-kind=park]{background:color-mix(in srgb,var(--mana-accent2) 38%,var(--mana-wash))}
 .mana-root .mana-map-shape[data-kind=water]{background:color-mix(in srgb,var(--mana-accent) 34%,var(--mana-wash))}
 .mana-root .mana-map-shape[data-tall=yes]{background:color-mix(in srgb,var(--mana-ink) 45%,var(--mana-soft))}
@@ -762,6 +783,213 @@
 .mana-root .mana-bar[data-variant=shield] .mana-track i{background:#8da4ef}
 #pauseBtn{visibility:hidden!important}
 #mana .mana-image:not([data-ratio=backdrop]){display:none}#mana .mana-image .mana-caption{display:none}#mana .mana-image[data-ratio=backdrop]{background-image:none!important}
+.mana-root .mana-thumb{width:clamp(46px,8cqw,144px);height:clamp(32px,7cqh,88px);object-fit:cover;pointer-events:none;flex:none}
+.mana-root .mana-scenery{position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--mana-panel)}
+.mana-root .mana-paint{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mana-root .mana-scenery::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--mana-panel) 63%,transparent)}
+.mana-root .mana-screen[data-illustrated=loading]>.mana-scenery::after{background:linear-gradient(180deg,transparent 24%,color-mix(in srgb,var(--mana-panel) 20%,transparent) 46%,var(--mana-panel) 100%)}
+.mana-root .mana-screen[data-illustrated=loading]{justify-content:flex-end;padding-bottom:max(8cqh,env(safe-area-inset-bottom))}
+.mana-root .mana-screen[data-illustrated=loading] .mana-text[data-role=title]{font-size:calc(clamp(1.6rem,5.2cqh,5rem) * var(--mana-text));letter-spacing:.02em}
+.mana-root .mana-screen[data-illustrated=loading] .mana-text[data-role=heading]{color:var(--mana-accent);letter-spacing:.18em}
+.mana-root .mana-screen[data-illustrated=loading]::after{background:none}
+.mana-root .mana-screen[data-illustrated] .mana-portrait>.mana-art[data-picture]{background:none;border:0;object-fit:contain}
+.mana-root .mana-screen[data-illustrated=loading]>.mana-stack{max-height:100%;overflow:auto}
+.mana-root .mana-screen[data-illustrated=loading] .mana-image,.mana-root .mana-screen[data-illustrated]>.mana-image[data-ratio=backdrop]{display:none}
+#mana .mana-screen .mana-image[data-painted=yes]:not([data-ratio=backdrop]){display:block;position:relative;overflow:hidden;padding:0;background:none}
+.mana-root .mana-image[data-painted]{overflow:hidden}
+.mana-root .mana-image[data-painted]>.mana-paint{position:absolute;inset:0}
+.mana-root .mana-icon[data-painted]{background:none;border:none}
+.mana-root .mana-icon>.mana-paint{object-fit:contain}
+
+  #stage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none;background:var(--bg)}
+  #stage.on{display:block}
+  #stage .st-ground{position:absolute;inset:0;background:radial-gradient(ellipse 60% 75% at var(--st-gx) 62%,color-mix(in srgb,var(--accent) 26%,var(--bg)) 0%,var(--bg) 70%),linear-gradient(115deg,transparent 54%,color-mix(in srgb,var(--accent2) 14%,transparent) 54% 61%,transparent 61%);animation:st-fade .7s cubic-bezier(.2,.8,.2,1) 0ms both}
+  #stage .st-ground.pic{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 45%,color-mix(in srgb,var(--bg) 25%,transparent) 100%),var(--st-pic) center/cover no-repeat}@media (max-aspect-ratio: 4/5){#stage .st-ground.pic{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 50%,color-mix(in srgb,var(--bg) 60%,transparent) 100%),var(--st-pic) center/cover no-repeat}}
+  #stage .st-title{position:absolute;display:flex;align-items:center;z-index:1;margin:0;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.86;color:var(--ink);white-space:nowrap}
+  #stage .st-title .st-line{display:block}
+  #stage .st-title i{display:inline-block;font-style:normal;animation:st-rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(120ms + var(--n) * 38ms)}
+  #stage .st-subj{position:absolute;z-index:2;animation:st-rise .7s cubic-bezier(.2,.8,.2,1) 360ms both}
+  #stage .st-subj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+  #stage .st-subj[data-anchor=center] img{object-position:center center}
+  #stage{--st-gx:73%}
+  #stage .st-title{left:6%;top:20%;width:42%;height:27%;justify-content:flex-start;text-align:left}
+  #stage .st-subj[data-i="0"]{left:50%;top:4%;width:46%;height:96%}
+  body[data-screen=title] #mana .mana-screen>.mana-stack,body[data-screen=attract] #mana .mana-screen>.mana-stack{position:absolute;left:6%;top:52%;width:38%;height:38%;height:auto;max-width:none;align-items:flex-start;text-align:left}
+
+#stage .st-title[data-painted] > span {visibility:hidden}
+#stage .st-title[data-painted=front] {z-index:3}
+#stage .st-title[data-painted=behind-subject] {z-index:1}
+#stage .st-mark {position:absolute;inset:0;pointer-events:none}
+#stage .st-mark img {display:block;width:100%;height:100%;object-fit:contain}
+#stage .st-mark[data-effect=glow] {filter:drop-shadow(0 0 .45rem var(--accent))}
+@media (prefers-reduced-motion:no-preference) {
+  #stage .st-mark[data-enter=fade] {animation:st-fade .45s ease both}
+  #stage .st-mark[data-enter=impact] {animation:st-impact .52s cubic-bezier(.2,.8,.2,1) both}
+  #stage .st-mark[data-effect=sheen]::after {content:"";position:absolute;inset:0;mask:var(--mark) center/contain no-repeat;background:linear-gradient(112deg,transparent 40%,#ffffffb3 50%,transparent 60%) 100% 0/300% 100%;animation:st-polish 1.25s .55s both}
+}
+@keyframes st-impact {from{opacity:0;transform:scale(1.28)}70%{transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes st-polish {from{background-position:100% 0}to{background-position:0 0}}
+
+  #stage .st-title{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-style:normal;letter-spacing:.06em;line-height:1;text-shadow:0 .035em .09em var(--bg)}
+body[data-screen=title] #mana .mana-screen .mana-list[data-variant=menu]>.mana-row{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-style:normal;padding-inline:1.55em 1.2em;letter-spacing:.045em;position:relative}
+body[data-screen=title] #mana .mana-screen .mana-list[data-variant=menu]>.mana-row[data-st=focus]{background:linear-gradient(90deg,color-mix(in srgb,var(--mana-accent) 25%,transparent),transparent);box-shadow:none;outline:none;border-color:transparent;border-radius:0;}
+body[data-screen=title] #mana .mana-screen .mana-list[data-variant=menu]>.mana-row[data-st=focus]::before{content:">";position:absolute;inset:auto auto auto .35em;top:50%;transform:translateY(-50%);font:inherit;font-size:.8em;color:currentColor}
+body[data-screen=title] #mana .mana-screen>.mana-stack{max-height:38%;overflow:auto}body[data-screen=title] #mana .mana-screen .mana-list[data-variant=menu]{flex-shrink:0;max-width:100%}@media (max-aspect-ratio: 4/5){body[data-screen=title] #mana .mana-screen>.mana-stack{max-height:21%}}
+#stage .st-ground.pic{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) var(--st-shade,76%),transparent) 0% 32%,transparent 68%),var(--st-pic) 69% 43%/cover no-repeat}
+@media (max-aspect-ratio: 4/5){#stage .st-ground.pic{background-image:linear-gradient(180deg,color-mix(in srgb,var(--bg) var(--st-shade,76%),transparent) 0% 14%,transparent 37% 51%,color-mix(in srgb,var(--bg) var(--st-shade,76%),transparent) 73%),var(--st-pic)}}
+  @media (max-aspect-ratio: 4/5){#stage{--st-gx:50%}#stage .st-title{left:6%;top:6%;width:88%;height:16%;justify-content:center;text-align:center}#stage .st-subj[data-i="0"]{left:10%;top:14%;width:80%;height:56%}body[data-screen=title] #mana .mana-screen>.mana-stack,body[data-screen=attract] #mana .mana-screen>.mana-stack{position:absolute;left:8%;top:73%;width:84%;height:21%;height:auto;max-width:none;align-items:center;text-align:center}}
+  body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen [data-role=display]{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen>.mana-image[data-ratio=backdrop]{display:none}body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen::after,body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen::before{background:none}body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen>.mana-stack{background:none!important;padding:0!important;margin:0!important}body:is([data-screen=title],[data-screen=attract]) #mana .mana-screen>.mana-region:not(:has(.mana-text:not(:empty))){display:none}
+  #stage.loading{z-index:6}
+  #stage .st-load,#stage .st-mini{display:none}
+  #stage.loading .st-load{position:absolute;left:max(16px,6vw);bottom:max(24px,9vh);z-index:4;display:flex;flex-direction:column;gap:10px;max-width:min(560px,70vw);animation:st-fade .5s ease both}
+  #stage.loading .st-mini{position:absolute;left:max(16px,4vw);top:max(16px,4vh);z-index:4;display:block;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(14px,1.6vw,20px);color:var(--ink);animation:st-fade .5s ease .1s both}
+  #stage .st-place{font-size:clamp(22px,3.4vw,44px);font-weight:800;line-height:1.05;color:var(--ink)}
+  #stage .st-note{font-size:13px;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+  #stage .st-bar{width:min(260px,60vw);height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+  #stage .st-bar i{display:block;height:100%;width:35%;background:var(--accent);animation:st-bar 1.2s ease-in-out infinite}
+  #stage.loading .st-title{opacity:0;transform:translateY(-4%) scale(.97);transition:opacity .45s ease,transform .6s ease}
+  #stage.leaving{opacity:0;transition:opacity .45s ease}
+  @keyframes st-bar{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+  @keyframes st-fade{from{opacity:0}}
+  @keyframes st-rise{from{opacity:0;transform:translateY(14%)}}
+  @keyframes st-slide{from{opacity:0;transform:translateX(calc(var(--st-dx,-1) * 8%))}}
+  @keyframes st-slam{from{opacity:0;transform:scale(1.25)}}
+  @keyframes st-wipe{from{clip-path:inset(0 100% 0 0)}}
+  @media (prefers-reduced-motion:reduce){#stage *,#stage .st-title i,#front .fx-col,#front .fx-menu button,#main .screen.st-start{animation:st-fade .25s ease both!important;animation-delay:0s!important}#stage .st-bar i{animation:none!important;width:100%;opacity:.6}}
+@media (max-aspect-ratio: 4/5) {
+  #stage .st-ground.pic {
+    background:linear-gradient(180deg,#050709 20%,transparent 28% 62%,#050709 80%),
+      var(--st-pic) 88% 50% / auto 60% no-repeat #050709;
+    background-position:center,88% 50% !important;
+  }
+  body[data-screen=title] #mana .mana-screen>.mana-stack {top:69%;max-height:23%}
+}#mana {
+  --crest:url(assets/ui/crest.webp);
+  --face:"Courier New",monospace;--heading:italic 900 clamp(28px,5cqh,64px)/1.05 Arial,sans-serif;
+  --case:uppercase;--spacing:.025em;--shadow:0 2px 4px #000;
+  --ink-ui:#fff5e2;--signal:#ff844b;--trim:#64818d;--selected:#fff;
+  --paper:linear-gradient(115deg,#102331fa,#06101bf5);--frame:1px solid var(--trim);
+  --edge:inset 0 3px #ff7235,0 12px 40px #0006;--curve:0;
+  --wash:linear-gradient(105deg,#963417,#491d15ef);
+  --rule:repeating-linear-gradient(115deg,#ff844b 0 5px,transparent 5px 9px) right center/10% 100% no-repeat;
+  --meter:repeating-linear-gradient(90deg,transparent 0 13px,#07111b 13px 15px),linear-gradient(90deg,#f44416,#ffbf66);
+}
+#mana .mana-screen[data-illustrated=screen] .mana-scenery::after {background:linear-gradient(105deg,#050d17f2,#0c1a2b8c),repeating-linear-gradient(0deg,#18233244 0 1px,transparent 1px 4px)}
+
+/* Live Mana screens. Scope the treatment away from the opening and story slides. */
+#mana .mana-screen:is([data-key=levels],[data-key=options],[data-key=pause],[data-key=controls],[data-key=credits],[data-key=end],[data-key=result],[data-key=loading]) {
+  --mana-accent:var(--signal);
+  --mana-ink:var(--ink-ui);
+  color:var(--ink-ui);
+  font-family:var(--face);
+  & .mana-title {
+    display:flex;align-items:center;gap:.45em;background:none;padding:0;
+    font:var(--heading);letter-spacing:var(--spacing);text-transform:var(--case);
+    color:var(--ink-ui);text-shadow:var(--shadow);width:auto;
+  }
+  & .mana-title::before,  & >.mana-stack:has(>[data-role=display],>.mana-banner)::before {
+    content:"";position:static;translate:none;z-index:auto;opacity:1;display:block;flex:none;width:clamp(42px,9cqh,112px);aspect-ratio:1;
+    background:var(--crest,none) center/contain no-repeat;
+  }
+  & .mana-window:not([data-variant=ghost]), & >.mana-stack:has(>[data-role=display],>.mana-banner) {
+    background:var(--paper);border:var(--frame);box-shadow:var(--edge);
+    padding:clamp(14px,2.5cqh,36px);border-radius:var(--curve);
+  }
+  & .mana-window>.mana-layers {display:none}
+  & .mana-button,& .mana-toggle,& .mana-row {
+    color:var(--ink-ui);font-family:var(--face);font-weight:600;
+    font-size:clamp(15px,2.6cqh,30px);text-shadow:none;letter-spacing:var(--spacing);
+  }
+  & .mana-button {background:var(--paper);border:1px solid var(--trim);padding:.52em 1em;border-radius:var(--curve)}
+  & :is(.mana-row,.mana-button,.mana-toggle)[data-st=focus] {
+    color:var(--selected);background:var(--wash);box-shadow:inset 4px 0 var(--signal);
+  }
+  & .mana-toggle {padding:.75em}
+  & .mana-tabstrip {margin-bottom:1em}
+  & .mana-tablabel {letter-spacing:.12em;text-transform:uppercase;font:600 clamp(13px,2cqh,24px) var(--face)}
+  & .mana-key {border:1px solid var(--trim);background:var(--paper);color:var(--ink-ui)}
+  & .mana-legend {font-size:clamp(12px,1.8cqh,21px)}
+}
+#mana .mana-screen[data-key=levels] {
+  padding:4cqh 5cqw 9cqh;gap:2.2cqh;
+  &>.mana-title {border-bottom:1px solid var(--trim);padding-bottom:1.3cqh}
+  &>.mana-title::after {content:"";flex:1;height:7px;background:var(--rule)}
+  & .mana-split {grid-template-columns:36% minmax(0,1fr);gap:3cqw}
+  & .mana-window[data-variant=ghost] {padding:0;background:none;overflow:auto;border:none;box-shadow:none}
+  & .mana-list {counter-reset:entry;display:flex;flex-direction:column;gap:1cqh;max-height:100%;overflow:auto}
+  & .mana-list .mana-row {
+    counter-increment:entry;display:flex;align-items:center;gap:.7em;flex:none;
+    font-size:clamp(15px,2.65cqh,32px);line-height:1.12;padding:.48em .7em;
+    border:1px solid var(--trim);border-radius:var(--curve);min-height:9cqh;
+  }
+  & .mana-row:not([data-st=focus]) {background:var(--paper)}
+  & .mana-row[data-st=disabled] {opacity:.85}
+  & .mana-row[data-st=disabled] .mana-thumb {filter:grayscale(.72) brightness(.82)}
+  & .mana-list .mana-row::before {
+    position:static;content:counter(entry,decimal-leading-zero);transform:none;opacity:1;
+    font:600 .76em var(--face);color:var(--signal);background:none;animation:none;flex:none;
+  }
+  & .mana-thumb {width:clamp(48px,7cqw,160px);height:clamp(32px,7.2cqh,90px)}
+  & .mana-row .mana-text {white-space:normal;overflow-wrap:anywhere}
+  & .mana-window[data-variant=plain] {padding:1.5cqh;min-width:0;overflow:auto}
+  & .mana-window>.mana-stack {height:100%;gap:1.2cqh}
+  & .mana-image[data-painted] {flex:1;min-height:9cqh;width:100%;aspect-ratio:auto;border:1px solid var(--trim)}
+  & .mana-stack>.mana-text {padding:0 .4rem;background:none;text-shadow:none;flex:none}
+  & [data-role=title] {font:var(--heading);font-size:clamp(21px,4cqh,50px)}
+  & [data-role=body] {font-size:clamp(15px,2.3cqh,26px);line-height:1.3;padding-bottom:.3em}
+  & >.mana-button {align-self:flex-start;min-width:9em}
+}
+body #mana .mana-root[data-open=loading] .mana-screen[data-key=loading] {
+  padding:5cqw 6cqw 7cqh;
+  & .mana-loader {position:relative;padding-top:.4em}
+  /* During the first load the stage can still be marked as the title. */
+  & >.mana-stack {
+    position:relative;left:auto;top:auto;max-height:100%;align-items:stretch;text-align:left;
+    background:var(--paper)!important;padding:clamp(14px,2.3cqh,32px)!important;width:min(100%,660px);
+    border-left:4px solid var(--signal);gap:1cqh;box-shadow:var(--edge)}
+  & [data-role=heading] {display:flex;align-items:center;gap:.75em}
+  & [data-role=heading]::before {content:"";width:clamp(27px,5cqh,60px);aspect-ratio:1;background:var(--crest) center/contain no-repeat}
+  & [data-role=title] {font:var(--heading);font-size:clamp(22px,4.6cqh,58px);text-shadow:var(--shadow)}
+  & .mana-track {height:clamp(7px,1.25cqh,16px);border:1px solid var(--trim);background:var(--paper)}
+  & .mana-track i {background:var(--meter)}
+}
+#mana .mana-screen:is([data-key=options],[data-key=credits])>.mana-title {
+  padding:.22em .55em;background:var(--paper);border-bottom:2px solid var(--trim)
+}
+#mana .mana-screen[data-key=result] {
+  & .mana-banner {background:none;box-shadow:none;padding:0;text-align:center}
+  & .mana-banner [data-role=display] {font:var(--heading);font-size:clamp(24px,4.6cqh,50px);color:var(--ink-ui);text-shadow:none}
+  & .mana-list {min-width:min(65cqw,300px)}
+  & .mana-row {padding:.55em 1.25em}
+}
+#mana .mana-screen:is([data-key=pause],[data-key=controls]) {
+  & >.mana-window, & >.mana-region[data-at=right], & >.mana-title {
+    background:var(--paper);border:var(--frame);box-shadow:var(--edge);
+    padding:clamp(12px,2cqh,28px);border-radius:var(--curve);
+  }
+  & >.mana-window {max-height:64cqh;overflow:auto;width:min(70cqw,480px)}
+  & .mana-row {padding:.55em 1.4em}
+  & .mana-text[data-role=label] {font:700 clamp(16px,2.5cqh,28px) var(--face);color:var(--signal)}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5) {
+  #mana .mana-screen[data-key=pause]>.mana-region[data-at=right] {
+    position:static;transform:none;translate:none;align-self:flex-start;
+    & .mana-each {flex-direction:row;gap:2em}
+  }
+  #mana .mana-screen[data-key=levels] {
+    padding:3cqh 4cqw 8cqh;gap:1.4cqh;
+    & .mana-split {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(0,1fr);gap:2cqh}
+    & .mana-window[data-variant=ghost] {max-height:32cqh}
+    & .mana-list {gap:.45cqh}
+    & .mana-list .mana-row {font-size:clamp(14px,1.92cqh,21px);min-height:5.2cqh;padding:.28em .6em}
+    & .mana-thumb {width:13cqw;height:3.8cqh}
+    & .mana-stack>[data-role=title] {font-size:clamp(18px,2.6cqh,28px)}
+    & .mana-stack>[data-role=body] {font-size:14px}
+    & .mana-title {font-size:clamp(22px,4cqh,38px)}
+    & .mana-title::before {width:5.5cqh}
+    & >.mana-button {font-size:15px}
+  }
+}
 </style></head>
 <body>
 <main id="app"></main>
@@ -774,7 +1002,435 @@
 <details id="debug"><summary>debug</summary><div class="body" id="debugBody"></div></details>
 <div id="toast" role="status"></div>
 <script>
-const __manaUi = (function buildManaUi() {
+const __mojStage = (cfg => { const stage = (function playStageRuntime(cfg) {
+  const S = cfg.stage, root = document.createElement('div');
+  root.id = 'stage';
+  root.setAttribute('aria-hidden', 'true');
+  const ground = document.createElement('div');
+  ground.className = 'st-ground';
+  if (S.background) { ground.classList.add('pic'); ground.style.setProperty('--st-pic', 'url(' + JSON.stringify(S.background) + ')'); }
+  root.appendChild(ground);
+  const title = document.createElement('h2');
+  title.className = 'st-title';
+  const letters = S.motion.some((m) => m.part === 'title' && m.enter === 'letters');
+  const words = S.title.toUpperCase();
+  const split = (() => {
+    if (words.length < 14 || words.indexOf(' ') < 0) return [words];
+    let best = -1;
+    for (let i = 0; i < words.length; i++) if (words[i] === ' ' && (best < 0 || Math.abs(i - words.length / 2) < Math.abs(best - words.length / 2))) best = i;
+    return [words.slice(0, best), words.slice(best + 1)];
+  })();
+  let n = 0;
+  const inner = document.createElement('span');
+  for (const line of split) {
+    const L = document.createElement('span');
+    L.className = 'st-line';
+    if (letters) for (const ch of line) { const i = document.createElement('i'); i.textContent = ch === ' ' ? ' ' : ch; i.style.setProperty('--n', String(n++)); L.appendChild(i); }
+    else L.textContent = line;
+    inner.appendChild(L);
+  }
+  title.appendChild(inner);
+  root.appendChild(title);
+  // the loading screen's parts: the name small in a corner, the place, a note when it is slow, a thin bar
+  const mini = document.createElement('div');
+  mini.className = 'st-mini';
+  mini.textContent = S.title;
+  root.appendChild(mini);
+  const load = document.createElement('div');
+  load.className = 'st-load';
+  const placeEl = document.createElement('div'), noteEl = document.createElement('div'), bar = document.createElement('div');
+  placeEl.className = 'st-place'; noteEl.className = 'st-note'; bar.className = 'st-bar';
+  bar.appendChild(document.createElement('i'));
+  load.appendChild(placeEl); load.appendChild(bar); load.appendChild(noteEl);
+  root.appendChild(load);
+  S.plates.forEach((p, i) => {
+    if (!p) return;
+    const d = document.createElement('div');
+    d.className = 'st-subj';
+    d.dataset.i = String(i);
+    d.dataset.anchor = S.anchors[i] || 'bottom';
+    const img = document.createElement('img');
+    img.src = p.src; img.alt = ''; img.decoding = 'async';
+    d.appendChild(img);
+    root.appendChild(d);
+  });
+  document.body.insertBefore(root, document.body.firstChild);
+
+  // the name as large as its box holds: measured at 100px, scaled to the box's width and its height (a large title
+  // three quarters of what a huge one takes)
+  function fit() {
+    if (!root.classList.contains('on')) return;
+    const tall = !!(window.matchMedia && window.matchMedia('(max-aspect-ratio: 4/5)').matches), F = tall ? S.frames.tall : S.frames.wide;
+    const bw = (F.title.box[2] / 100) * window.innerWidth, bh = (F.title.box[3] / 100) * window.innerHeight;
+    inner.style.fontSize = '100px';
+    const w = inner.scrollWidth || 1, h = inner.scrollHeight || 1;
+    const k = Math.min(bw / w, bh / h) * (F.title.size === 'large' ? 0.75 : 1);
+    inner.style.fontSize = Math.max(18, Math.floor(100 * k)) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  let shown = false;
+
+  // the live stage, booted once the pictures have shown (never for a reader who asks for less motion)
+  const lives = [];
+  let booted = false, raf = 0, last = 0, yaw = 0, aim = 0;
+  function bootLive() {
+    if (booted || !S.three) return;
+    booted = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // (webpackIgnore: these run in the exported page's browser, never in a bundle: `next build` must not resolve them)
+    Promise.all([import(/* webpackIgnore: true */ 'three'), import(/* webpackIgnore: true */ S.three.loader)]).then(([THREE, G]) => {
+      const loader = new G.GLTFLoader();
+      S.plates.forEach((p, i) => {
+        if (!p || !p.live) return;
+        const L = p.live, box = root.querySelector('.st-subj[data-i="' + i + '"]');
+        if (!box) return;
+        const canvas = document.createElement('canvas');
+        let renderer;
+        try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch (e) { return; }
+        renderer.setClearColor(0x000000, 0);
+        const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(L.vfov, L.capture[0] / L.capture[1], 0.05, 200);
+        cam.position.set(L.pos[0], L.pos[1], L.pos[2]);
+        cam.lookAt(L.target[0], L.target[1], L.target[2]);
+        cam.setViewOffset(L.capture[0], L.capture[1], L.crop[0], L.crop[1], L.crop[2], L.crop[3]);
+        // the subject turns about its own middle: a pivot at the camera's target, the model set back from it
+        const pivot = new THREE.Group();
+        pivot.position.set(L.target[0], 0, L.target[2]);
+        scene.add(pivot);
+        const it = { box, canvas, renderer, scene, cam, pivot, mixer: null, ready: false, crop: L.crop };
+        loader.load(L.glb, (gltf) => {
+          const model = gltf.scene;
+          model.position.set(-L.target[0], 0, -L.target[2]);
+          if (S.treatment === 'silhouette') {
+            const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#ffffff';
+            model.traverse((o) => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(ink) }); });
+          }
+          pivot.add(model);
+          if (gltf.animations.length) {
+            it.mixer = new THREE.AnimationMixer(model);
+            const body = gltf.animations.find((a) => !/^face:/.test(a.name) && (!L.clip || a.name.split(':').pop() === L.clip)) || gltf.animations.find((a) => !/^face:/.test(a.name));
+            const face = gltf.animations.find((a) => /^face:/.test(a.name));
+            for (const a of [body, face]) if (a) it.mixer.clipAction(a).play();
+            it.mixer.setTime(L.t);
+          }
+          size(it);
+          renderer.render(scene, cam);
+          box.appendChild(canvas);
+          requestAnimationFrame(() => {
+            canvas.classList.add('on');
+            const img = box.querySelector('img');
+            if (img) img.classList.add('gone');
+            it.ready = true;
+            if (shown) loop();
+          });
+        }, undefined, () => { renderer.dispose(); });
+        lives.push(it);
+      });
+    }).catch(() => { /* no three, no WebGL: the pictures stay */ });
+  }
+  // the canvas drawn at the size it is shown (the crop's shape, contained in its box), at the screen's density
+  function size(it) {
+    const r = it.box.getBoundingClientRect(), k = Math.min(r.width / it.crop[2], r.height / it.crop[3]) || 1;
+    it.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    it.renderer.setSize(Math.max(1, Math.round(it.crop[2] * k)), Math.max(1, Math.round(it.crop[3] * k)), false);
+  }
+  window.addEventListener('resize', () => { for (const it of lives) if (it.ready) size(it); });
+  window.addEventListener('pointermove', (e) => { aim = ((e.clientX / (window.innerWidth || 1)) - 0.5) * 0.35; });
+  function loop() {
+    cancelAnimationFrame(raf);
+    last = performance.now();
+    const step = (now) => {
+      if (!shown) return;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      yaw += (aim + Math.sin(now / 2600) * 0.06 - yaw) * Math.min(1, dt * 3);
+      for (const it of lives) {
+        if (!it.ready) continue;
+        if (it.mixer) it.mixer.update(dt);
+        it.pivot.rotation.y = yaw;
+        it.renderer.render(it.scene, it.cam);
+      }
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  // the first level warmed while the title is up: its page and the files it fetches, prefetched once the pictures have
+  // shown, never when the browser asks to save data
+  let warmed = false;
+  function warm() {
+    if (warmed || !S.warm) return;
+    warmed = true;
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    for (const href of S.warm) {
+      const l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = href;
+      document.head.appendChild(l);
+    }
+  }
+  let loadingNow = false, leaveT = 0;
+  function loading(place) {
+    clearTimeout(leaveT);
+    loadingNow = true;
+    placeEl.textContent = place || '';
+    noteEl.textContent = '';
+    root.classList.remove('leaving');
+    root.classList.add('on', 'loading');
+    return true;
+  }
+  function loaded() {
+    if (!loadingNow) return;
+    loadingNow = false;
+    root.classList.add('leaving');
+    leaveT = setTimeout(() => { root.classList.remove('loading', 'leaving'); if (!shown) root.classList.remove('on'); }, 480);
+  }
+
+  return {
+    loading,
+    loaded,
+    slow(words) { if (loadingNow) noteEl.textContent = words || ''; },
+    isLoading: () => loadingNow,
+    show(on) {
+      if (on) { clearTimeout(leaveT); loadingNow = false; root.classList.remove('loading', 'leaving'); }
+      if (on === shown) return;
+      shown = on;
+      root.classList.toggle('on', on);
+      if (!on) { cancelAnimationFrame(raf); return; }
+      // (on a timer, not when idle: a live stage draws every frame, and a prefetch is the browser's lowest priority anyway)
+      if (!warmed && S.warm) setTimeout(warm, 1200);
+      if (!booted && S.three) setTimeout(bootLive, 700);
+      else if (lives.some((it) => it.ready)) loop();
+      // the entrance again: the animations restarted by taking them off for one frame
+      root.style.animation = 'none';
+      for (const e of root.querySelectorAll('*')) e.style.animation = 'none';
+      void root.offsetWidth;
+      root.style.animation = '';
+      for (const e of root.querySelectorAll('*')) e.style.animation = '';
+      fit();
+    },
+  };
+})(cfg); (function shadePicture(src, x, y) {
+  const ground = document.querySelector('#stage .st-ground.pic');
+  if (!ground) return;
+  const image = new Image(), canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  function sample() {
+    const w = innerWidth, h = innerHeight, tall = w <= h * .8;
+    const scale = Math.max(w / image.width, h / image.height);
+    const dw = image.width * scale, dh = image.height * scale;
+    const left = Math.max(w - dw, Math.min(0, w * (tall ? .55 : x) - x * dw));
+    const top = Math.max(h - dh, Math.min(0, h * .45 - y * dh));
+    ground.style.backgroundPosition = 'center,' + left + 'px ' + top + 'px';
+    try {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.clearRect(0, 0, 32, 32);
+      ctx.drawImage(image, left * 32 / w, top * 32 / h, dw * 32 / w, dh * 32 / h);
+      const pixels = ctx.getImageData(0, 0, 32, 32).data;
+      const ink = getComputedStyle(document.querySelector('#stage .st-title')).color.match(/\d+/g).map(Number);
+      const darkInk = .21 * ink[0] + .72 * ink[1] + .07 * ink[2] < 128;
+      const light = [];
+      for (let i = 0; i < pixels.length; i += 4) {
+        const col = (i / 4) % 32, row = Math.floor(i / 128);
+        if (tall ? row < 8 || row >= 23 : x < .5 ? col >= 17 : col < 15) {
+          const value = (pixels[i] * .21 + pixels[i + 1] * .72 + pixels[i + 2] * .07) / 255;
+          light.push(darkInk ? 1 - value : value);
+        }
+      }
+      light.sort((a, b) => a - b);
+      const risk = light[Math.floor(light.length * .9)];
+      ground.style.setProperty('--st-shade', Math.round(26 + 64 * risk) + '%');
+    } catch { ground.style.removeProperty('--st-shade'); }
+  }
+  image.onload = () => { sample(); window.addEventListener('resize', sample); };
+  image.src = src;
+})(cfg.stage.background, 0.69, 0.43); (function installTitleArt(cfg, mana) {
+  const S = cfg.stage, art = S.titleArt;
+  const title = document.querySelector('#stage .st-title'), text = title.firstElementChild;
+  const mini = document.querySelector('#stage .st-mini');
+  const tables = cfg.mana?.spec.languages || {};
+  let active, words, name, pending;
+  function select(code) {
+    if (active === code) return;
+    active = code;
+    const base = code.split('-')[0];
+    words = { ...tables[base], ...tables[code] };
+    name = words.gameTitle || S.title;
+    document.title = name;
+    title.lang = mini.lang = code;
+    text.dir = mini.dir = 'auto';
+    mini.textContent = text.textContent = name;
+    // The stage also fits on show and resize. Refit in place when the
+    // language changes while the stage is already visible.
+    if (title.clientWidth && title.clientHeight) {
+      text.style.fontSize = '100px';
+      const scale = Math.min(title.clientWidth / (text.scrollWidth || 1), title.clientHeight / (text.scrollHeight || 1));
+      text.style.fontSize = Math.max(1, Math.floor(100 * scale)) + 'px';
+    }
+    title.removeAttribute('data-painted');
+    title.querySelector('.st-mark')?.remove();
+    pending = null;
+    // Never use an unrelated language's logo. A regional title with
+    // different wording also needs its own image.
+    const src = art.locales[code] || (name === (tables[base]?.gameTitle || S.title) && art.locales[base]);
+    if (!src) return;
+    const img = pending = new Image();
+    img.alt = '';
+    img.onload = () => {
+      if (pending !== img) return;
+      const mark = document.createElement('div');
+      mark.className = 'st-mark';
+      mark.dataset.enter = art.entrance || 'fade';
+      mark.dataset.effect = art.effect || 'none';
+      mark.style.setProperty('--mark', 'url(' + JSON.stringify(src) + ')');
+      mark.appendChild(img);
+      title.dataset.painted = art.depth || (S.behind ? 'behind-subject' : 'front');
+      title.appendChild(mark);
+    };
+    img.src = src;
+  }
+  if (!mana || !cfg.mana) { select('en'); return; }
+
+  // The shell's sound adapter also decorates this host. Keep its handlers,
+  // and use the runtime's resolved locale (including restored preferences).
+  const run = mana.runtime, mount = mana.mount;
+  let view;
+  mana.mount = (el, rt, options) => {
+    mana.mount = mount;
+    view = mount(el, rt, options);
+    return view;
+  };
+  mana.runtime = (spec, host) => {
+    mana.runtime = run;
+    const rt = run(spec, { ...host,
+      read(path) {
+        const value = host.read(path);
+        if (path === 'ui.title') return name || value;
+        if (path === 'ui.press') return words?.titlePress || value;
+        if (path === 'ui.menu' && Array.isArray(value)) return value.map((row) => {
+          const key = 'title' + row.label.split(' ').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+          return words?.[key] ? { ...row, label: words[key] } : row;
+        });
+        return value;
+      },
+      act(e, from) {
+        if (e.emit === 'language') select(e.to);
+        host.act(e, from);
+      },
+    });
+    select(rt.state().language);
+    const language = rt.language;
+    rt.language = (code) => {
+      language(code);
+      select(rt.state().language);
+      rt.tick();
+      view?.paint();
+    };
+    return rt;
+  };
+})(cfg, typeof __manaUi === 'undefined' ? null : __manaUi); const load = stage.loading; stage.loading = place => __manaArt.hasLoading?.() ? false : load(place); return stage; });
+const __manaArt = {};
+const __manaUi = (function withArtwork(ui, art, context = {}) {
+  const resolve = (failed, code, ...keys) => {
+    for (const key of keys) {
+      const a = art[key];
+      if (!a) continue;
+      for (const src of [a.locales?.[code], a.locales?.[code.split('-')[0]], a.image]) {
+        if (typeof src === 'string' && src && !failed.has(src)) return { src, focus: a.focus || [.5, .5] };
+      }
+    }
+  };
+  const runtime = (spec, host = {}) => {
+    let rt;
+    const word = (key, fallback) => {
+      const code = rt?.state().language || spec.language || 'en';
+      return spec.languages?.[code]?.[key] || spec.languages?.[code.split('-')[0]]?.[key] || fallback;
+    };
+    rt = ui.runtime(spec, { ...host, read(path) {
+      const value = host.read?.(path);
+      if (path === 'ui.load.place') {
+        const level = context.current?.();
+        if (level && level.title === value) return word('level.' + level.ref, value);
+      }
+      if (path === 'ui.levelsTitle') return word('levels', value);
+      if (path === 'ui.optionsTitle') return word('options', value);
+      if (path === 'ui.menu' && Array.isArray(value)) return value.map(row => ({
+        ...row, label: row.then?.emit === 'levels' ? word('levels', row.label) : row.label,
+      }));
+      if (path === 'ui.levels' && Array.isArray(value)) return value.map(row => ({
+        ...row, name: word('level.' + row.id, row.name),
+        about: row.about || word('about.' + row.id, row.about),
+      }));
+      return value;
+    } });
+    const nativeTree = rt.tree, failed = new Set();
+    const get = (...keys) => resolve(failed, rt.state().language, ...keys);
+    const loading = () => {
+      const level = context.current?.();
+      return (level && get('loading.' + level.ref)) || get('loading', 'screen.loading');
+    };
+    context.hasLoading = () => !!loading();
+    function image(a, cls, alt = '') {
+      const [x, y] = a.focus;
+      return ['img', { class: cls, src: a.src, alt, 'data-picture': 'yes', style: 'object-position:' + (x * 100) + '% ' + (y * 100) + '%' }];
+    }
+    function paint(node, screen) {
+      if (!Array.isArray(node)) return node;
+      const [tag, attrs, ...children] = node;
+      const cls = attrs?.class;
+      if (cls === 'mana-screen') screen = attrs['data-key'];
+      const parts = children.map(child => paint(child, screen));
+      let a;
+      if (cls === 'mana-screen') {
+        const isLoad = screen === 'loading' || spec.screens?.[screen]?.use === 'loading-screen';
+        a = isLoad ? loading() : get('screen.' + screen);
+        if (a) return [tag, { ...attrs, 'data-illustrated': isLoad ? 'loading' : 'screen' }, ...parts,
+          ['div', { class: 'mana-scenery', 'aria-hidden': 'true' }, image(a, 'mana-paint')]];
+      }
+      // Only opt in to row art with an explicit preview. Keep the live row,
+      // its disabled state and its input key, including on a failed download.
+      if (screen === 'levels' && cls === 'mana-row' && attrs['data-id']) {
+        a = get('preview.' + attrs['data-id']);
+        if (a) return [tag, { ...attrs, 'data-thumbnail': 'yes' }, image(a, 'mana-thumb'), ...parts];
+      }
+      if (cls === 'mana-image') {
+        const label = children[0]?.[2] || '';
+        const level = screen === 'levels' && context.preview?.(label);
+        a = level ? get('preview.' + level.ref, 'loading.' + level.ref, 'image.' + label) : get('image.' + label);
+        if (a) return [tag, { ...attrs, 'data-painted': 'yes' }, image(a, 'mana-paint', level ? word('level.' + level.ref, level.title) : label)];
+      }
+      if (cls === 'mana-portrait') {
+        const src = children[0]?.[1]?.src;
+        const name = children[1]?.[2] || children[0]?.[1]?.alt;
+        if (src && !src.startsWith('art:')) return node;
+        const key = src ? src.slice(4) : name;
+        a = key && get('portrait.' + key);
+        if (a) return [tag, attrs, image(a, 'mana-art', name || key), ...parts.slice(1)];
+        if (src) return [tag, attrs, ['span', { class: 'mana-ph' }, (name || key).slice(0, 2)], ...parts.slice(1)];
+      }
+      if (cls === 'mana-icon' && attrs['data-icon']) {
+        a = get('icon.' + attrs['data-icon']);
+        if (a) return [tag, { ...attrs, 'data-icon': null, 'data-painted': 'yes' }, image(a, 'mana-paint', attrs.title || attrs['data-icon'])];
+      }
+      return [tag, attrs, ...parts];
+    }
+    rt.tree = () => paint(nativeTree());
+    rt.view = () => ui.toHtml(rt.tree());
+    rt.pictureFailed = src => failed.add(src);
+    return rt;
+  };
+  function mount(el, rt, opts) {
+    const view = ui.mount(el, rt, opts);
+    const language = rt.language;
+    rt.language = code => { language(code); rt.tick(); view.paint(); };
+    el.addEventListener('error', e => {
+      if (e.target.getAttribute?.('data-picture') !== 'yes') return;
+      rt.pictureFailed(e.target.getAttribute('src'));
+      view.paint();
+    }, true);
+    return view;
+  }
+  return { ...ui, runtime, mount };
+})((function buildManaUi() {
   const ROLES = ['display', 'title', 'heading', 'body', 'label', 'caption', 'numeral'];
   // how a display's words enter letter by letter (css.js lettersCss); none: whole, as they always were
   const LETTER_ENTRANCES = ['none', 'rise', 'slam', 'wipe', 'track'];
@@ -783,7 +1439,7 @@ const __manaUi = (function buildManaUi() {
   const AWARENESS = { unaware: '–', suspicious: '?', searching: '??', alert: '!', combat: '!!', fleeing: '»', down: '✕' };
   const MARKERS = { self: '▲', ally: '●', foe: '✕', goal: '★', item: '◆', poi: '○' };
   // a map's ground, by kind (a kind it does not know is land), and how its miniature is tilted (degrees: back, round)
-  const MAP_KINDS = ['land', 'road', 'walk', 'block', 'building', 'park', 'water', 'lot', 'turf'], MAP_TILT = [56, -32];
+  const MAP_KINDS = ['land', 'road', 'walk', 'block', 'building', 'park', 'water', 'lot', 'turf', 'route'], MAP_TILT = [56, -32];
   const PIP_SHAPES = { pip: ['●', '○'], heart: ['♥', '♡'], square: ['■', '□'], diamond: ['◆', '◇'], star: ['★', '☆'] };
   // a moment's weight: a number, or the words (the broadcast's tones, weightiest last)
   const WEIGHTS = { minor: 0, normal: 1, major: 2, decisive: 3 };
@@ -849,7 +1505,7 @@ const __manaUi = (function buildManaUi() {
   const COMPONENTS = {
     // layout
     screen: { group: 'layout', about: 'a screen on the stack: what one back leaves; `seats` > 1 gives each couch seat its own cursor; its legend bar is drawn from what it holds unless it names one (`legend: none` for none); `press: any` takes any face or shoulder button as accept (press start)', props: { title: [T], layer: [['overlay', 'modal'], 'modal'], place: [['center', 'left', 'right', 'full', 'top', 'bottom', 'sheet'], 'center'], seats: [N, 1], legend: [['auto', 'none'], 'auto'], press: [['focus', 'any'], 'focus'] }, children: true, verbs: ['back'] },
-    window: { group: 'layout', about: 'a framed panel', props: { title: [T], variant: [['plain', 'inset', 'ghost'], 'plain'] }, children: true },
+    window: { group: 'layout', about: 'a framed panel; `popup` one over its screen at the centre, what is under it dimmed (words that pop up as a choice is made)', props: { title: [T], variant: [['plain', 'inset', 'ghost', 'popup'], 'plain'] }, children: true },
     stack: { group: 'layout', about: 'children in a column or a row; `fill` a row that takes its place\'s width, its children sharing it (two fighters\' bars); `fit` what a row does when it runs out of width: wrap onto a second line, or stack as a column in a narrow frame', props: { dir: [['column', 'row'], 'column'], gap: [['tight', 'normal', 'loose'], 'normal'], align: [['stretch', 'start', 'center', 'end', 'apart'], 'stretch'], fill: [B, false], fit: [['fixed', 'wrap', 'stack'], 'fixed'] }, children: true },
     split: { group: 'layout', about: 'two panes: the first a list, the second its detail', props: { ratio: [['narrow', 'even', 'wide'], 'narrow'] }, children: true },
     tabs: { group: 'layout', about: 'tabs, one open, [ and ] turn them: tab children, or `pages` (a list) drawn by `page` and named by their `label` field', props: { pages: [L], page: [ND], label: [T, 'label'] }, children: 'tab' },
@@ -883,7 +1539,7 @@ const __manaUi = (function buildManaUi() {
     timer: { group: 'value', about: 'seconds as a clock', props: { seconds: [N, 0, true], format: [['mmss', 'ss', 'hmmss'], 'mmss'], label: [T] } },
     compare: { group: 'value', about: 'before → after, better or worse told by a shape (▲ ▼ =)', props: { label: [T, '', true], from: [N, 0, true], to: [N, 0, true], better: [['up', 'down'], 'up'] } },
     icon: { group: 'value', about: 'an icon\'s place, named', props: { name: [T, '', true], size: [['s', 'm', 'l'], 'm'] } },
-    portrait: { group: 'value', about: 'a face\'s place, named; `xl` a fighter\'s art at full height (a versus screen, a select\'s side); `caption: false` when the name is said beside it', props: { name: [T, ''], size: [['s', 'm', 'l', 'xl'], 'm'], caption: [B, true] } },
+    portrait: { group: 'value', about: 'a face\'s place, named; `xl` a fighter\'s art at full height (a versus screen, a select\'s side); `caption: false` when the name is said beside it; `src` its picture (an image address), drawn in the place, taller than the bare place', props: { name: [T, ''], size: [['s', 'm', 'l', 'xl'], 'm'], caption: [B, true], src: [T, ''] } },
     image: { group: 'value', about: 'a picture\'s place (a logo, an arena\'s preview, key art); `backdrop` fills the screen behind what it holds', props: { label: [T, ''], ratio: [['wide', 'square', 'tall', 'banner', 'backdrop'], 'wide'] } },
     badge: { group: 'value', about: 'a small mark: new, a count, a rank, a score; `stamp` a rank stamped on as the screen settles; `side` its side\'s chip; `turn` alight while it is that side\'s turn', props: { value: [T, '', true], variant: [['plain', 'strong', 'muted', 'stamp'], 'plain'], side: [A], turn: [B, false] } },
     table: { group: 'value', about: 'rows under columns (a scoreboard, a forecast, a stat panel): the row whose `mark` field is true is yours, a row\'s `lead` names the column that leads it (marked ▲), a row\'s `side` its chip', props: { columns: [L, [], true], rows: [L, [], true], mark: [T, 'self'] } },
@@ -909,7 +1565,7 @@ const __manaUi = (function buildManaUi() {
     statuses: { group: 'enemy', about: 'the statuses on someone (a word, or { name, turns })', props: { rows: [L, [], true] } },
     // inputs and collections
     list: { group: 'input', about: 'rows to move through and pick; `visible` scrolls a long list; `menu` sets its rows at a title\'s size (a title screen\'s, a hub\'s)', props: { rows: [L, [], true], row: [ND], empty: [T], visible: [N, 0], variant: [['plain', 'menu'], 'plain'] }, verbs: ['accept'] },
-    grid: { group: 'input', about: 'cells in columns, moved through in two directions (an inventory, a roster)', props: { cells: [L, [], true], cell: [ND], columns: [N, 4], empty: [T] }, verbs: ['accept'] },
+    grid: { group: 'input', about: 'cells in columns, moved through in two directions (an inventory, a roster); `halves` two cells that share the frame between them, each a side to choose (a hero beside a co-star)', props: { cells: [L, [], true], cell: [ND], columns: [N, 4], empty: [T], variant: [['plain', 'halves'], 'plain'] }, verbs: ['accept'] },
     tree: { group: 'input', about: 'nodes laid in tiers by what they require (a skill or tech tree): { id, requires?, state: learned | available | locked }', props: { nodes: [L, [], true], node: [ND], label: [T, 'name'] }, verbs: ['accept'] },
     carousel: { group: 'input', about: 'one item at a time, left and right turn it (a bound value is set by the item\'s id)', props: { items: [L, [], true], item: [ND], value: [A] }, verbs: ['accept', 'change'] },
     button: { group: 'input', about: 'a thing to press; `why` the reason a disabled one cannot be (shown while it has the focus or the pointer, and as it is pressed)', props: { label: [T, '', true], disabled: [B, false], why: [T] }, verbs: ['accept'] },
@@ -1442,7 +2098,9 @@ const __manaUi = (function buildManaUi() {
             const figures = p.figures && p.numbers;
             return ['div', { class: cls, 'data-side': sideOf(p.side), 'data-variant': p.variant, 'data-dir': p.dir === 'rtl' ? 'rtl' : null, 'data-size': p.size === 'normal' ? null : p.size, 'data-figures': figures ? null : 'no', 'data-low': warns && r <= 0.25 ? 'yes' : null, 'data-ready': (seg > 1 ? r * seg >= 1 : r >= 1) ? 'yes' : null }, ['span', { class: 'mana-label' }, p.label || ''],
               ['span', { class: 'mana-track' }, ['i', { style: `width:${pct(r)}` }], chip, moved, ...Array.from({ length: seg > 1 ? seg - 1 : 0 }, (_, k) => ['b', { style: `left:${pct((k + 1) / seg)}` }])],
-              figures ? ['span', { class: 'mana-num', ...chOf(c) }, `${p.value}/${p.max}`] : null];
+              // (its figures whole: the value rounded up, so a bar never reads nought while anything is left of it, and a
+              // value a blow took a fraction off reads as a number, never a float's tail)
+              figures ? ['span', { class: 'mana-num', ...chOf(c) }, `${Number.isInteger(p.value) ? p.value : Math.ceil(p.value)}/${Number.isInteger(p.max) ? p.max : Math.round(p.max)}`] : null];
           }
           case 'pips': {
             // (a value between two marks, to the quarter, draws its last mark that far full: a heart a hit took part of)
@@ -1491,7 +2149,7 @@ const __manaUi = (function buildManaUi() {
             return ['div', { class: cls, 'data-way': d === 0 ? 'same' : good ? 'better' : 'worse' }, ['span', { class: 'mana-label' }, p.label], ['span', { class: 'mana-num' }, String(p.from)], ['span', { class: 'mana-mark' }, d === 0 ? '=' : good ? '▲' : '▼'], ['span', { class: 'mana-num' }, String(p.to)]];
           }
           case 'icon': return ['span', { class: cls, 'data-size': p.size, 'data-icon': iconName(p.name), title: p.name }, initials(p.name)];
-          case 'portrait': return ['div', { class: cls, 'data-size': p.size }, ['span', { class: 'mana-ph' }, initials(p.name)], p.name && p.caption ? ['span', { class: 'mana-caption' }, p.name] : null];
+          case 'portrait': return ['div', { class: cls, 'data-size': p.size }, p.src ? ['img', { class: 'mana-art', src: p.src, alt: p.name || '' }] : ['span', { class: 'mana-ph' }, initials(p.name)], p.name && p.caption ? ['span', { class: 'mana-caption' }, p.name] : null];
           case 'loader': {
             const L = loadOf(key, p, n, scope, ctx), G = L.G, state = L.failed ? 'failed' : G.ready !== null ? 'ready' : 'loading';
             // ready is whole, whatever the game last said
@@ -1698,7 +2356,7 @@ const __manaUi = (function buildManaUi() {
             register(n, key, n.props.cells, scope);
             if (!p.cells.length) return ['div', { class: cls, 'data-empty': 'yes' }, ['span', { class: 'mana-text', 'data-role': 'caption' }, p.empty || W('nothingHere')]];
             const cols = clamp(Math.floor(p.columns) || 1, 1, 16), sel = clamp(U.sel[key] || 0, 0, p.cells.length - 1), fresh = freshOf(key, p.cells);
-            return ['div', { class: cls, style: `--cols:${cols}` }, ...p.cells.map((item, i) => {
+            return ['div', { class: cls, style: `--cols:${cols}`, 'data-variant': p.variant === 'halves' ? 'halves' : null }, ...p.cells.map((item, i) => {
               const sc = { ...scope, item }, off = isObj(item) && !!item.disabled;
               const fi = focusable({ kind: 'cell', n, key, i, g: { key, r: Math.floor(i / cols), c: i % cols }, scope: sc, off });
               const body = n.props.cell ? draw(n.props.cell, `${key}.${i}`, sc) : ['span', { class: 'mana-text' }, isObj(item) ? words(item.label ?? item.name ?? item.id) : words(item)];
@@ -2266,7 +2924,7 @@ const __manaUi = (function buildManaUi() {
   }
 
   return { WORDS, COMPONENTS, COMPONENT_IDS, FRAME_WORDS, ROLES, REGIONS, AWARENESS, MARKERS, PIP_SHAPES, EFFECTS, ACTIONS, INPUTS, readNode, readSpec, runtime, toHtml, readPath, mount };
-})();
+})(), {"screen.levels":{"image":"assets/ui/sunrise.webp"},"screen.options":{"image":"assets/ui/bloomquarry.webp"},"screen.end":{"image":"assets/ui/sunrise.webp"},"screen.result":{"image":"assets/ui/escort.webp"},"screen.credits":{"image":"assets/ui/belt.webp"},"loading.sk_py0pw5ufz7-level-survey-0":{"image":"assets/ui/belt.webp","focus":[0.66,0.4]},"loading.sk_py0pw5ufz7-level-escort-0":{"image":"assets/ui/escort.webp","focus":[0.5,0.4]},"loading.sk_py0pw5ufz7-level-bloomquarry-0":{"image":"assets/ui/bloomquarry.webp","focus":[0.5,0.4]},"loading.sk_py0pw5ufz7-level-prospect-0":{"image":"assets/ui/refinery.webp","focus":[0.5,0.4]},"preview.sk_py0pw5ufz7-level-survey-0":{"image":"assets/ui/belt.webp","focus":[0.66,0.4]},"preview.sk_py0pw5ufz7-level-escort-0":{"image":"assets/ui/escort.webp","focus":[0.5,0.4]},"preview.sk_py0pw5ufz7-level-bloomquarry-0":{"image":"assets/ui/bloomquarry.webp","focus":[0.5,0.4]},"preview.sk_py0pw5ufz7-level-prospect-0":{"image":"assets/ui/refinery.webp","focus":[0.5,0.4]}}, __manaArt);
 const __manaHostK = (function buildManaHost() {
   const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
@@ -2376,7 +3034,13 @@ const __manaPadLayout = (function padLayout(id) {
     if (/057e|nintendo|pro controller|joy-?con/i.test(s)) return 'nintendo';
     return 'xbox';
   });
-const __mojMana = (function playShellManaRuntime(cfg, api) {
+const __mojMana = (function artHost(run, context) {
+  return (cfg, api) => {
+    context.current = () => cfg.levels[api.pause.where()?.at - 1];
+    context.preview = ref => cfg.levels.find(level => level.ref === ref);
+    return run(cfg, api);
+  };
+})(function playShellManaRuntime(cfg, api) {
   const M = cfg.mana, UI = { ui: { title: api.title, version: '', settings: { sound: api.settings().sfxOn ? 1 : 0 }, load: { place: '', ready: false }, moments: [], pause: { title: 'paused', sub: '', controlsTitle: 'controls', items: [], rows: [], aside: null } } };
   // (whether a level is the player's now, asked of the shell each time it is read: the pause button's)
   Object.defineProperty(UI.ui, 'playing', { enumerable: true, get: () => !!api.playing() });
@@ -2400,6 +3064,8 @@ const __mojMana = (function playShellManaRuntime(cfg, api) {
       if (up === 'pick') { up = null; if (api.slot && api.slot.asking()) { api.slot.back(); draw('title'); return; } api.turn.back(); return; }
       // (the pause left by its back: the game resumes)
       if (up === 'pause' || up === 'controls') { up = null; api.pause.resume(); return; }
+      // (the wardrobe left by its back: the level list again, what is worn under it)
+      if (up === 'wardrobe') { up = null; draw('levels'); return; }
       // a back that emptied the stack: the step's back, else the screen it left drawn again
       const was = up;
       up = null;
@@ -2412,10 +3078,13 @@ const __mojMana = (function playShellManaRuntime(cfg, api) {
     if (e.emit === 'slot:pick') { api.slot.pick(e.id); return; }
     if (e.emit === 'turn:confirm') { api.turn.confirm(); return; }
     if (e.emit === 'pause:open') { api.pause.open(); return; }
+    if (e.emit === 'wardrobe:locked') return;
     if (e.emit === 'pause:resume') { api.pause.resume(); return; }
     if (e.emit === 'pause:restart') { api.pause.restart(); return; }
     if (e.emit === 'pause:quit') { api.pause.quit(); return; }
     if (e.emit === 'pause:sound') { api.pause.sound(); fillPause(); view.paint(); return; }
+    if (e.emit === 'wardrobe:open') { fillWardrobe(); open('wardrobe'); return; }
+    if (e.emit === 'wardrobe:wear') { if (api.wardrobe) api.wardrobe.wear(e.skin || null); fillWardrobe(); view.paint(); return; }
     if (e.emit === 'loaded') { hush(() => rt.close()); up = null; view.paint(); return; }
     if (e.emit === 'language') { api.settings().language = e.to; api.saveSettings(); return; }
     if (e.emit === 'options:reset') { api.reset(); api.go('back'); return; }
@@ -2428,12 +3097,19 @@ const __mojMana = (function playShellManaRuntime(cfg, api) {
     u.title = owner ? 'paused · ' + owner : 'paused';
     u.items = [{ label: 'resume', then: { emit: 'pause:resume' } }, { label: 'restart', then: { emit: 'pause:restart' } }, { label: 'controls', then: { open: 'controls' } },
       { label: 'sound: ' + (api.settings().sfxOn ? 'on' : 'off'), then: { emit: 'pause:sound' } }, { label: 'quit to ' + P.homeWord(), then: { emit: 'pause:quit' } }];
+
     u.rows = P.rows().map((r) => ({ keys: r[0], does: r[1] }));
     // (where the run stands: the level's name under the pause's, and beside it which of how many and the time played)
     const at = P.where ? P.where() : null, clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     u.sub = at && at.title ? at.title : '';
     u.aside = at ? [...(at.of > 1 ? [{ label: 'level', value: at.at + ' / ' + at.of }] : []), ...(Number.isFinite(at.secs) ? [{ label: 'time', value: clock(at.secs) }] : [])] : null;
     if (u.aside && !u.aside.length) u.aside = null;
+  }
+  // (the wardrobe's rows: each outfit a pick, the worn one marked, a locked one saying what it needs and doing nothing)
+  function fillWardrobe() {
+    const A = api.wardrobe;
+    if (!A) return;
+    UI.ui.wardrobe = { title: 'wardrobe', worn: 'wearing: ' + A.worn(), items: A.rows().map((r) => ({ label: r.name + (r.worn ? ' · worn' : r.open ? '' : ' · ' + r.lock), then: r.open ? { emit: 'wardrobe:wear', skin: r.id } : { emit: 'wardrobe:locked' } })) };
   }
   function open(id) { hush(() => { rt.close(); rt.open(id); }); up = id; view.paint(); }
 
@@ -2453,6 +3129,8 @@ const __mojMana = (function playShellManaRuntime(cfg, api) {
     if (name === 'levels') {
       u.levelsTitle = 'levels';
       u.levels = api.levels().map((l) => ({ id: l.ref, name: l.title, about: l.lock || (l.cleared ? 'cleared' : ''), players: '', disabled: !l.open, then: { emit: 'pick', level: l.ref } }));
+      // (and the hero's wardrobe between levels, what is worn under it)
+      if (api.wardrobe) u.levels.push({ id: '__wardrobe', name: 'wardrobe', about: api.wardrobe.worn(), players: '', disabled: false, then: { emit: 'wardrobe:open' } });
     }
     if (name === 'options') u.optionsTitle = 'options';
     if (name === 'credits') u.credits = ((F.credits && F.credits.roll) || []).map((r) => ({ role: r.role, names: r.names.join(' · ') })).concat(F.credits && F.credits.attribution === false ? [] : [{ role: '', names: 'made with mojulo · github.com/zombico/mojulo' }]);
@@ -2478,13 +3156,14 @@ const __mojMana = (function playShellManaRuntime(cfg, api) {
     loaded() { UI.ui.load = Object.assign({}, UI.ui.load, { ready: true }); view.paint(); },
     // untap: one pick of the turn, as the shell stands (what the pick-screen idiom reads)
     // (`fresh`: another pick than the one up, so the cursor starts at its first row)
-    pick(what, fresh) { UI.ui.pick = what; api.app.textContent = ''; api.show('title'); if (up === 'pick' && !fresh) view.paint(); else { open('pick'); rt.focusAt(0); view.paint(); } },
+    // (`focus`: the row to put the cursor on where the pick is drawn in place, a popup opened over the pick or closed)
+    pick(what, fresh, focus) { UI.ui.pick = what; api.app.textContent = ''; api.show('title'); if (up === 'pick' && !fresh) { if (focus >= 0) rt.focusAt(focus); view.paint(); } else { open('pick'); rt.focusAt(focus >= 0 ? focus : 0); view.paint(); } },
     // the pause over a held level, and off again; a moment over the play (a run's map cleared)
     pause() { fillPause(); open('pause'); },
     unpause() { if (up === 'pause' || up === 'controls') { hush(() => rt.close()); up = null; view.paint(); } },
     moment(text, sub) { UI.ui.moments = UI.ui.moments.concat([{ id: 'm' + UI.ui.moments.length, text: text, sub: sub || '', weight: 'major' }]); view.paint(); },
   };
-});
+}, __manaArt);
 const K = (function buildGameStoreKernel() {
   // bumped only when the shell↔level wire shape or the envelope shape changes incompatibly.
   const CONTRACT_VERSION = 1;
@@ -2965,6 +3644,18 @@ const __mojFlowK = (function buildFlowKernel() {
   };
   const isOpen = (lv) => PLAYTEST || (ATLAS ? !!atlasFound()[lv.ref] && K.evalGate(SCHEMA, state, lv.gate) : MAP ? !!K.reachable(SCHEMA, state, LEVELS)[lv.ref] : K.evalGate(SCHEMA, state, lv.gate));
   const needs = (g) => (g.completed ? 'clear ' + levelTitle(g.completed) + ' first' : g.has ? 'needs ' + (g.count > 1 ? g.count + ' × ' : 'a ') + g.has : 'locked');
+  // THE HERO'S WARDROBE (game-manifest.js wardrobe, gameworld/hero-wardrobe.js): the outfits the hero is dressed in
+  // between levels (on the level list, never in one), each open once its gate holds in the store; the one worn kept with
+  // the settings, and each level asked for in it (its address's ?skin=: the page carries that skin alone). A skin whose
+  // gate no longer holds (a new game) is not worn
+  const WARDROBE = Array.isArray(M.wardrobe) && M.wardrobe.length ? M.wardrobe : null;
+  const skinOpen = (S) => PLAYTEST || !S.unlock || K.evalGate(SCHEMA, state, S.unlock);
+  const wornSkin = () => { const S = WARDROBE && WARDROBE.find((x) => x.id === settings.skin); return S && skinOpen(S) ? S.id : null; };
+  const wardrobeRows = () => (WARDROBE ? [{ id: null, name: 'own clothes', open: true, worn: !wornSkin() }, ...WARDROBE.map((S) => ({ id: S.id, name: S.name, open: skinOpen(S), worn: wornSkin() === S.id, ...(skinOpen(S) ? {} : { lock: S.unlock.has ? needs(S.unlock) : 'locked' }) }))] : []);
+  const wear = (id) => { const S = WARDROBE && WARDROBE.find((x) => x.id === id); if (id && !(S && skinOpen(S))) return; settings.skin = id || null; saveSettings(); };
+  const wornName = () => { const id = wornSkin(), S = id && WARDROBE.find((x) => x.id === id); return S ? S.name : 'own clothes'; };
+  // (a level's address in the skin worn)
+  const inSkin = (src) => { const id = WARDROBE && wornSkin(); return id ? src + (src.indexOf('?') >= 0 ? '&' : '?') + 'skin=' + encodeURIComponent(id) : src; };
   const sliceKind = (name) => (SCHEMA.slices.find((s) => s.name === name) || {}).kind;
   const levelTitle = (ref) => (LEVELS.find((l) => l.ref === ref) || {}).title || ref;
 
@@ -2992,11 +3683,15 @@ const __mojFlowK = (function buildFlowKernel() {
   function show(s) {
     screen = s;
     const playing = s === 'level';
-    frame.style.display = playing ? 'block' : 'none';
+    // (the level opened ahead, cfg.preload: its frame kept under the screens, drawn but unseen and untouched)
+    const held = !playing && !!pre && !pre.used;
+    frame.style.display = playing || held ? 'block' : 'none';
+    if (cfg.preload) { frame.style.opacity = held ? '0' : ''; frame.style.pointerEvents = held ? 'none' : ''; }
     pauseBtn.style.display = playing ? 'block' : 'none';
     app.style.display = playing ? 'none' : 'flex';
     if (front && s !== 'title') $('front').style.display = 'none';
-    if (!playing) { setPaused(false); frame.removeAttribute('src'); veil.style.display = 'none'; }
+    // (a screen of the shell's: the keys its own again, the level's frame gone)
+    if (!playing) { setPaused(false); if (!held) frame.removeAttribute('src'); veil.style.display = 'none'; cutLevelSound(); try { window.focus(); } catch (e) { /* none */ } }
     if (STAGE) STAGE.show(!playing);
     renderDebug();
   }
@@ -3128,8 +3823,18 @@ const __mojFlowK = (function buildFlowKernel() {
         el('button', { cls: open ? 'primary' : '', text: 'play', disabled: open ? null : 'disabled', on: () => { if (open) go('pick', { picked: lv.ref }); } }),
       ]));
     });
+    // (the hero's wardrobe, between levels: what is worn, and the way to change it)
+    if (WARDROBE) s.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'grow' }, [el('div', { cls: 'name', text: 'wardrobe' }), el('div', { cls: 'muted', text: wornName() })]), el('button', { text: 'change', on: () => renderWardrobe() })]));
     if (!PLAYTEST && runLog.length) s.appendChild(el('div', { cls: 'row' }, [resetLink()]));
     if (onOf('back')) s.appendChild(el('div', { cls: 'row' }, [el('button', { cls: 'link', text: 'title', on: () => go('back') })]));
+    app.textContent = '';
+    app.appendChild(s);
+  }
+  function renderWardrobe() {
+    const s = el('div', { cls: 'screen' }, [el('h2', { text: 'wardrobe' })]);
+    for (const r of wardrobeRows()) s.appendChild(el('div', { cls: 'card' }, [el('div', { cls: 'grow' }, [el('div', { cls: 'name', text: r.name }), r.open ? null : el('div', { cls: 'muted', text: r.lock })]),
+      r.worn ? el('span', { cls: 'badge', text: 'worn' }) : el('button', { cls: r.open ? 'primary' : '', text: 'wear', disabled: r.open ? null : 'disabled', on: () => { if (r.open) { wear(r.id); renderWardrobe(); } } })]));
+    s.appendChild(el('div', { cls: 'row' }, [el('button', { text: 'back', on: () => renderLevels() })]));
     app.textContent = '';
     app.appendChild(s);
   }
@@ -3158,12 +3863,45 @@ const __mojFlowK = (function buildFlowKernel() {
   // params a door brings in (the session's, and the door it enters by), in place of the level's own
   // outcome STINGERS (music.victory / music.defeat): played once when a level ends, the level's own sound muted under
   // them; fetched once per session (the render is deterministic), cut short by the next launch
+  // THE GAME'S SOUND, ONE CONTEXT (this page's): started and resumed inside the player's own presses, which land here,
+  // where a host's frame (a claude.ai artifact's, a phone's browser) lets sound start only in one. The screens' score and
+  // the stingers play in it as buffers (fetched as the levels' banks are); a level of this page's own plays through it
+  // too (scene/channels/audio.js, `window.parent.__mojAudio`: its engines out through `bus()`, the level's own channel,
+  // cut as the level ends so nothing it scheduled plays on). A browser without one: the audio elements, as before
+  const AUD = { ctx: null, bus: null, failed: false };
+  function audioCtx() {
+    if (!AUD.ctx && !AUD.failed) { try { const AC = window.AudioContext || window.webkitAudioContext; AUD.ctx = AC ? new AC() : null; } catch (e) { AUD.ctx = null; } if (!AUD.ctx) AUD.failed = true; }
+    if (AUD.ctx && AUD.ctx.state === 'suspended') AUD.ctx.resume().catch(() => {});
+    return AUD.ctx;
+  }
+  window.__mojAudio = { get ctx() { return audioCtx(); }, bus() { const c = audioCtx(); if (!c) return null; if (!AUD.bus) { AUD.bus = c.createGain(); AUD.bus.connect(c.destination); } return AUD.bus; } };
+  function cutLevelSound() { if (AUD.bus) { try { AUD.bus.disconnect(); } catch (e) { /* none */ } AUD.bus = null; } }
+  for (const ev of ['keydown', 'pointerdown', 'touchend']) window.addEventListener(ev, () => { if (AUD.ctx || settings.sfxOn) audioCtx(); }, true);
+  // (and kept awake: a host may start it suspended, or suspend it, out of any press; once the page has been pressed, a
+  // resume outside one sticks, so a context asleep is woken on the second, sound on)
+  setInterval(() => { if (AUD.ctx && settings.sfxOn && AUD.ctx.state !== 'running' && AUD.ctx.state !== 'closed') AUD.ctx.resume().catch(() => {}); }, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && AUD.ctx && settings.sfxOn) audioCtx(); });
+  // a sound file as a buffer in it, once (null: none, or no context: the audio element then)
+  const bufs = {};
+  const bufOf = (src) => { const c = audioCtx(); if (!c) return Promise.resolve(null); if (!bufs[src]) bufs[src] = fetch(src).then((r) => r.arrayBuffer()).then((a) => new Promise((res, rej) => c.decodeAudioData(a, res, rej))).catch(() => null); return bufs[src]; };
   const STINGERS = cfg.stingers || null, stingerBlob = {};
-  let stingerEl = null;
-  const warmStinger = (src) => { if (src && !stingerBlob[src]) stingerBlob[src] = fetch(src).then((r) => r.blob()).then((b) => URL.createObjectURL(b)).catch(() => null); };
+  let stingerEl = null, stingerSrc = null;
+  const stingerOn = () => !!stingerSrc || !!(stingerEl && !stingerEl.paused && !stingerEl.ended);
+  const warmStinger = (src) => { if (!src) return; if (audioCtx()) { bufOf(src); return; } if (!stingerBlob[src]) stingerBlob[src] = fetch(src).then((r) => r.blob()).then((b) => URL.createObjectURL(b)).catch(() => null); };
   function playStinger(src) {
     if (!src || !settings.sfxOn) return;
     post({ moj: W.audio, on: false, volume: 1 });
+    const c = audioCtx();
+    if (c) {
+      bufOf(src).then((b) => {
+        if (!b) return;
+        screensStop(); if (stingerSrc) { try { stingerSrc.stop(); } catch (e) { /* none */ } }
+        const g = c.createGain(); g.gain.value = 0.6; g.connect(c.destination);
+        const n = c.createBufferSource(); n.buffer = b; n.connect(g); n.onended = () => { if (stingerSrc === n) { stingerSrc = null; if (SCREENS) screensPlay(); } };
+        stingerSrc = n; n.start();
+      });
+      return;
+    }
     warmStinger(src);
     stingerBlob[src].then((url) => { if (!url) return; stingerEl = stingerEl || new Audio(); if (SCREENS && !stingerEl.onended) stingerEl.onended = screensPlay; screensStop(); stingerEl.src = url; stingerEl.volume = 0.6; stingerEl.play().catch(() => {}); });
   }
@@ -3199,18 +3937,73 @@ const __mojFlowK = (function buildFlowKernel() {
   }
   // THE SCREENS' SCORE (music.menu): looped while a screen is up (the title, the menus, the results), stopped as a level
   // launches, held under a stinger; a browser lets it start once the player has pressed something, so a press tries again
+  // THE LEVEL OPENED AHEAD (cfg.preload, export_game): the warm list's level opened in the frame as the screens come up,
+  // unseen, and held (MSG_HOLD) once it says it is ready, so its world is fetched, built and its shaders warmed while the
+  // title is up; the title says how far it is (#preTag) and its music begins when it is drawn (MSG_SHOWN). Launched, the
+  // frame is revealed and given its init; another level launched first, it is let go. Never when the browser asks to save
+  // data; a level that never says it is drawn frees the music after PRE_CAP
+  const PRE_CAP = 90000;
+  let pre = (() => {
+    if (!cfg.preload || !cfg.warm) return null;
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return null;
+    const lv = LEVELS.find((l) => l.src === cfg.warm[0]);
+    return lv ? { lv, src: null, ready: false, shown: false, used: false, pc: 0, step: '', controls: null, cap: 0 } : null;
+  })();
+  const preTag = (t) => { const e = $('preTag'); if (e) { e.textContent = t; e.style.display = t ? 'block' : 'none'; } };
+  function preOpen() {
+    if (!pre || pre.used || pre.src || screen === 'level') return;
+    pre.src = WARDROBE ? inSkin(pre.lv.src) : pre.lv.src;
+    frame.style.display = 'block'; frame.style.opacity = '0'; frame.style.pointerEvents = 'none';
+    frame.src = pre.src;
+    preTag('loading the game');
+    pre.cap = setTimeout(() => { if (pre && !pre.used && !pre.shown) { pre.shown = true; preTag(''); screensPlay(); } }, PRE_CAP);
+  }
+  // (what the held level says before it is launched: its ready answered with a hold, its loading said on the title, its
+  // first steady frame the music's cue)
+  function preHeard(d) {
+    if (d.moj === W.ready) { pre.ready = true; post({ moj: W.hold }); return; }
+    if (W.loading && d.moj === W.loading) { if (typeof d.progress === 'number') pre.pc = Math.max(0, Math.min(100, d.progress)); pre.step = typeof d.step === 'string' ? d.step : ''; if (!pre.shown) preTag('loading the game · ' + Math.round(pre.pc) + '%'); return; }
+    if (d.moj === W.controls) { pre.controls = Array.isArray(d.rows) && d.rows.length ? d.rows : null; return; }
+    if (d.moj === W.shown) { pre.shown = true; clearTimeout(pre.cap); preTag('ready'); setTimeout(() => { if (pre && !pre.used) preTag(''); }, 2500); screensPlay(); }
+  }
+  // (launched: the held level revealed, given its init, its veil lifted at once where it was drawn already)
+  function preUse() {
+    pre.used = true; clearTimeout(pre.cap); preTag('');
+    frame.style.opacity = ''; frame.style.pointerEvents = '';
+    if (pre.controls) ctlRows = pre.controls;
+    if (pre.ready) { post({ moj: W.init, contractVersion: W.version, params: session.params, seed: session.seed, theme: cfg.theme }); pushPrefs(); }
+    try { const lw = frame.contentWindow; if (settings.sfxOn && lw && typeof lw.__mojAudioUnlock === 'function') lw.__mojAudioUnlock(); } catch (e) { /* none */ }
+    if (pre.shown) { clearTimeout(veilHint); shownNow(); return; }
+    if (pre.pc) { session.loads = true; clearTimeout(veilHint); if (MANA) MANA.progress(pre.pc, pre.step); }
+  }
   const SCREENS = cfg.screens || null;
-  let screensEl = null, onScreens = false;
+  let screensEl = null, onScreens = false, screensSrc = null, screensWant = 0;
   function screensPlay() {
-    if (!SCREENS || !onScreens || !settings.sfxOn || (stingerEl && !stingerEl.paused && !stingerEl.ended)) return;
+    if (!SCREENS || !onScreens || !settings.sfxOn || stingerOn()) return;
+    if (pre && !pre.used && !pre.shown) return;   // (the level opened ahead not yet ready: the music is its signal)
+    const c = audioCtx();
+    if (c) {
+      if (screensSrc) return;
+      const want = ++screensWant;
+      bufOf(SCREENS).then((b) => {
+        if (want !== screensWant || screensSrc || !onScreens || !settings.sfxOn || stingerOn()) return;
+        if (!b) { screensEl = screensEl || Object.assign(new Audio(SCREENS), { loop: true, volume: 0.5 }); screensEl.play().catch(() => {}); return; }
+        const g = c.createGain(); g.gain.value = 0.5; g.connect(c.destination);
+        const n = c.createBufferSource(); n.buffer = b; n.loop = true; n.connect(g); n.start(); screensSrc = n;
+      });
+      return;
+    }
     if (!screensEl) { screensEl = new Audio(SCREENS); screensEl.loop = true; screensEl.volume = 0.5; }
     if (screensEl.paused) screensEl.play().catch(() => {});
   }
-  function screensStop() { if (screensEl) screensEl.pause(); }
+  function screensStop() { screensWant++; if (screensSrc) { try { screensSrc.stop(); } catch (e) { /* none */ } screensSrc = null; } if (screensEl) screensEl.pause(); }
   if (SCREENS) { window.addEventListener('keydown', screensPlay); window.addEventListener('pointerdown', screensPlay); }
   function launch(lv, arrive, carry, stage, picked) {
     onScreens = false; screensStop();
     if (stingerEl) stingerEl.pause();
+    if (stingerSrc) { try { stingerSrc.stop(); } catch (e) { /* none */ } stingerSrc = null; }
+    cutLevelSound();   // (the level before's sound, cut: a new level, a new channel)
     if (STINGERS) { warmStinger(STINGERS.victory); warmStinger(STINGERS.defeat); }
     launches += 1;
     // (a megaworld: the map loaded is the current map; resumed, it is arrived at by the way it was last come in by)
@@ -3256,15 +4049,19 @@ const __mojFlowK = (function buildFlowKernel() {
     clearTimeout(veilHint);
     veilHint = setTimeout(() => { $('veilText').textContent = lv.title + ' · being built for the first time: a big map can take a few minutes'; if (STAGE) STAGE.slow('being built for the first time: a big map can take a few minutes'); if (MANA) MANA.progress(null, 'opening the level: a big one takes a minute or two'); }, 8000);
     veilCap = setTimeout(() => { veil.style.display = 'none'; if (MANA) MANA.loaded(); if (STAGE) STAGE.loaded(); crossDone(); }, 600000);
-    frame.src = lv.src;
+    const src = WARDROBE ? inSkin(lv.src) : lv.src;
+    if (pre && !pre.used && pre.src === src) { preUse(); return; }
+    if (pre && !pre.used) { pre.used = true; clearTimeout(pre.cap); preTag(''); }   // (another level first: the one opened ahead let go)
+    frame.src = src;
   }
+  function shownNow() { clearTimeout(veilCap); veil.style.display = 'none'; if (MANA) MANA.loaded(); if (STAGE) STAGE.loaded(); crossDone(); if (session && !session.t0) session.t0 = performance.now(); turnReady(); signal('shown'); if (!paused) focusLevel(); }
   function post(msg) { try { if (frame.contentWindow) frame.contentWindow.postMessage(msg, '*'); } catch (e) { /* opaque frame */ } }
   const pushPrefs = () => {
     if (SCREENS) { if (settings.sfxOn) screensPlay(); else screensStop(); }
     post({ moj: W.audio, on: settings.sfxOn, volume: 1 });
     post({ moj: W.gamepad, on: true, deadZone: 0.15, lookScale: 18, invertY: false });
   };
-  frame.addEventListener('load', pushPrefs);
+  frame.addEventListener('load', () => { if (pre && !pre.used) return; pushPrefs(); });
   // (the level's veil lifted: the shell's own, mana-ui's loading screen, a staged game's stage)
   const lift = () => { veil.style.display = 'none'; if (MANA) MANA.loaded(); if (STAGE) STAGE.loaded(); };
   // (a level that says how its load goes, MSG_LOADING: its veil held while news comes, LOAD_QUIET after the last)
@@ -3273,13 +4070,14 @@ const __mojFlowK = (function buildFlowKernel() {
 
   window.addEventListener('message', (e) => {
     const d = e.data;
+    if (d && pre && !pre.used && pre.src && e.source === frame.contentWindow) { preHeard(d); return; }
     if (!d || !session || e.source !== frame.contentWindow) return;
     if (d.moj === W.seats) { seatList = Array.isArray(d.seats) ? d.seats : []; if (paused) renderPause(); return; }
     if (d.moj === W.controls) { ctlRows = Array.isArray(d.rows) && d.rows.length ? d.rows : null; if (paused && !(MANA && screen === 'level')) renderPause(); return; }
     // the menu asked for from inside the level (Esc there, or the captured mouse let go by it): the pause opens
     if (d.moj === W.menu) { if (!paused && screen === 'level') setPaused(true); return; }
     // the level's first frame drawn: the veil lifts (a level from before game-shown lifts it a moment after it is ready)
-    if (d.moj === W.shown) { clearTimeout(veilCap); veil.style.display = 'none'; if (MANA) MANA.loaded(); if (STAGE) STAGE.loaded(); crossDone(); if (session && !session.t0) session.t0 = performance.now(); turnReady(); signal('shown'); return; }
+    if (d.moj === W.shown) { shownNow(); return; }
     // the scene the flow staged here has ended (or the level had none, or it never started): the flow goes on, the page
     // kept when the cinematic hands its stage on to the level
     if (d.moj === W.sceneEnd) { if (turn && turn.s.phase === 'main' && turn.s.sub === 'start' && d.scene === turn.s.trigger.scene) { turnSceneEnd(); return; } const cs = FLOW.steps[at.step]; if (cs && (cs.kind === 'cinematic' || cs.kind === 'cutscene') && d.scene === cs.scene) go('next', { keepPage: !!cs.keep }); return; }
@@ -3399,7 +4197,13 @@ const __mojFlowK = (function buildFlowKernel() {
     if (screen === 'level') post({ moj: W.pause, on });
     if (MANA && screen === 'level') { if (on) MANA.pause(); else MANA.unpause(); }
     else if (on) renderPause();
+    // (the keys the pause's menu's while it is up, the level's again as it closes)
+    if (screen === 'level') { if (on) { try { window.focus(); } catch (e) { /* none */ } } else focusLevel(); }
   }
+  // THE LEVEL HAS THE KEYS while it plays: its frame given the focus as it is shown and as its pause closes, so the
+  // player's keys reach it with no click first (a hero picked on the keys walked nowhere), and its own key presses are
+  // the gesture that starts its sound in a host that delegates no autoplay
+  function focusLevel() { try { frame.focus(); if (frame.contentWindow) frame.contentWindow.focus(); } catch (e) { /* none */ } }
   function renderPause(view) {
     pauseEl.textContent = '';
     const s = el('div', { cls: 'screen' });
@@ -3424,6 +4228,14 @@ const __mojFlowK = (function buildFlowKernel() {
     pauseEl.appendChild(s);
   }
   pauseBtn.addEventListener('click', () => setPaused(!paused));
+  // THE LEVEL'S SOUND unlocked inside the player's own gesture: their keys and taps land on this page, not the level's
+  // frame, and a host that delegates no autoplay (a claude.ai artifact's frame, a phone's browser) lets the level's
+  // audio start only within one; the level's page is this page's own, so its unlock is called here (audio.js
+  // __mojAudioUnlock). Sound off, or no level up, nothing; a level held behind the title is unlocked by Start (preUse)
+  // (and the level given the keys inside that gesture, where a host refuses a focus given outside one: from then on its
+  // own key presses, the gesture a level of another origin starts its own sound by, and its controls)
+  const levelSound = () => { if (pre && !pre.used) return; if (screen === 'level' && !paused && document.activeElement !== frame) focusLevel(); if (!settings.sfxOn) return; try { const lw = frame.contentWindow; if (lw && typeof lw.__mojAudioUnlock === 'function') lw.__mojAudioUnlock(); } catch (e) { /* another origin's frame: its own presses unlock it */ } };
+  for (const ev of ['keydown', 'pointerdown', 'touchend']) window.addEventListener(ev, levelSound, true);
   // Esc on the shell's own page (the level's frame not in focus) opens the pause over a level; with the pause up, Esc
   // is the menu's own back (mana-ui's, which resumes), or closes the shell's panel
   window.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || e.repeat || screen !== 'level') return; if (!paused) setPaused(true); else if (!MANA) setPaused(false); });
@@ -3542,6 +4354,17 @@ const __mojFlowK = (function buildFlowKernel() {
     app.appendChild(el('div', { cls: 'screen center' }, kids));
   }
 
+  // ---- the ramp (cfg.warm, export_game): once the screens have had their start, the first level's files fetched whole,
+  // a few at a time, into the browser's cache; never when the browser asks to save data. A fetch, not a prefetch link:
+  // every browser keeps a fetched file for the page that asks for it next ----
+  if (pre) preOpen();
+  else if (cfg.warm) setTimeout(() => {
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    const q = cfg.warm.slice(), one = () => { const u = q.shift(); if (!u) return; fetch(u).then((r) => r.arrayBuffer()).catch(() => {}).then(one); };
+    for (let k = 0; k < 3; k++) one();
+  }, 1500);
+
   // ---- the stage (front-stage-page.js), when the export baked one: behind every screen but a level ----
   const STAGE = cfg.stage && typeof __mojStage === 'function' ? __mojStage(cfg) : null;
   // ---- the front (play-front.js), when the game has one: it reads the shell through this, and only this ----
@@ -3594,6 +4417,7 @@ const __mojFlowK = (function buildFlowKernel() {
     slot: { pick: slotPick, asking: () => !!slotFor, back: () => { slotFor = null; } },
     // (a level is the player's: in play, not paused, no trigger on; a bare HUD draws no button under a mouse)
     playing: () => screen === 'level' && pauseBtn.style.display === 'block' && !paused && !(cfg.bareHud && window.matchMedia && window.matchMedia(cfg.bareHud).matches),
+    ...(WARDROBE ? { wardrobe: { rows: wardrobeRows, wear, worn: wornName } } : {}),
     pause: {
       open: () => setPaused(true),
       resume: () => setPaused(false), restart: relaunch, quit: () => { setPaused(false); session = null; home(); },
@@ -3655,7 +4479,7 @@ const __mojFlowK = (function buildFlowKernel() {
     slotFor = { event, more };
     const rows = [];
     for (let n = 1; n <= SLOTS; n++) { const d = slotSays(n); rows.push({ id: String(n), name: 'Slot ' + n, tag: d.tag, about: '', stats: [], mark: n === slot ? 'picked' : '', then: { emit: 'slot:pick', id: String(n) } }); }
-    MANA.pick({ title: M.title, ask: event === 'continue' ? 'Continue which journey?' : 'Begin in which slot?', hint: event === 'play' ? 'a journey kept there is begun anew' : '', step: 1, steps: 0, chosen: [], faces: false, many: false, short: false, shortWhy: '', why: '', rows }, true);
+    MANA.pick({ title: M.title, ask: event === 'continue' ? 'Continue which journey?' : 'Begin in which slot?', hint: event === 'play' ? 'a journey kept there is begun anew' : '', step: 1, steps: 0, chosen: [], faces: false, halves: false, many: false, short: false, shortWhy: '', why: '', popup: '', popupHint: '', under: [], rows }, true);
   }
   function slotPick(id) {
     const n = Number(id), f = slotFor;
@@ -3752,7 +4576,7 @@ const __mojFlowK = (function buildFlowKernel() {
   // members of the slice as the store holds it (a party member's tags, level and figures, each figure against the
   // most anyone in the roster has; a carried thing's count)
   function turnRows(p) {
-    if (p.from.options) return p.from.options.map((o) => Object.assign({ id: o.id, name: o.name, about: o.about || '' }, o.gun ? { gun: o.gun } : {}));
+    if (p.from.options) return p.from.options.map((o) => Object.assign({ id: o.id, name: o.name, about: o.about || '' }, o.gun ? { gun: o.gun } : {}, o.art ? { art: o.art } : {}));
     const sl = state[p.from.slice] || {};
     if (sl.roster) {
       const most = {};
@@ -3765,18 +4589,33 @@ const __mojFlowK = (function buildFlowKernel() {
   // untap: the pick being asked, drawn by mana-ui (a pick of several is a draft here until it is confirmed)
   function drawPick() {
     const T = turn.T, s = turn.s, p = T.picks[s.at], many = p.max > 1, draft = turn.draft || (turn.draft = []);
-    const short = draft.length < p.min, fresh = turn.shown !== s.at, rows = turnRows(p);
-    turn.shown = s.at;
-    // (what was chosen before this pick, by the names the rows had)
-    const chosen = T.picks.slice(0, s.at).filter((q) => s.picks[q.id] !== undefined).map((q) => { const rs = turnRows(q), v = [].concat(s.picks[q.id]); return { label: q.id, value: v.map((id) => (rs.find((r) => r.id === id) || { name: id }).name).join(', ') }; });
-    MANA.pick({
-      title: turn.lv.title, ask: p.ask || p.id, hint: p.hint || (many ? 'up to ' + p.max : ''), step: s.at + 1, steps: T.picks.length > 1 ? T.picks.length : 0, chosen,
-      faces: !p.from.options && !!(state[p.from.slice] || {}).roster, many, short, shortWhy: short ? 'pick at least ' + p.min : '', why: s.why || '',
-      rows: rows.map((r) => Object.assign({ tag: '', about: '', stats: [], mark: draft.indexOf(r.id) >= 0 ? 'picked' : '', then: { emit: 'turn:pick', id: r.id } }, r)),
-    }, fresh);
+    const short = draft.length < p.min, rows = turnRows(p), arts = !!p.from.options && rows.length > 0 && rows.every((r) => r.art);
+    // A POPUP (a pick's `as: 'popup'`): asked in a modal over the pick before it, that pick drawn behind as it was with
+    // its choice marked; the pick and its popup are one screen, so going between them draws no transition
+    const under = p.as === 'popup' && s.at > 0 && s.picks[T.picks[s.at - 1].id] !== undefined ? T.picks[s.at - 1] : null;
+    const was = turn.shownUnder, fresh = turn.shown !== s.at && !(under && turn.shown === s.at - 1) && !(was && turn.shown === s.at + 1);
+    turn.shown = s.at; turn.shownUnder = !!under;
+    // (what was chosen before this pick, by the names the rows had; a popup's pick is in sight behind it)
+    const chosen = T.picks.slice(0, under ? s.at - 1 : s.at).filter((q) => s.picks[q.id] !== undefined).map((q) => { const rs = turnRows(q), v = [].concat(s.picks[q.id]); return { label: q.id, value: v.map((id) => (rs.find((r) => r.id === id) || { name: id }).name).join(', ') }; });
+    const view = { title: turn.lv.title, ask: p.ask || p.id, hint: p.hint || (many ? 'up to ' + p.max : ''), step: s.at + 1, steps: T.picks.length > 1 ? T.picks.length : 0, chosen,
+      // (a roster's faces, or options that each have a picture: side by side, as many columns as there are, to four)
+      // (two options with pictures and one to take, a hero and a co-star: the screen halved between them, each side its
+      // picture whole, chosen by its side)
+      faces: arts || (!p.from.options && !!(state[p.from.slice] || {}).roster), halves: arts && rows.length === 2 && !many, columns: arts ? Math.min(4, rows.length) : 3, many, short, shortWhy: short ? 'pick at least ' + p.min : '', why: s.why || '',
+      popup: '', popupHint: '', under: [],
+      rows: rows.map((r) => Object.assign({ tag: '', about: '', stats: [], mark: draft.indexOf(r.id) >= 0 ? 'picked' : '', then: { emit: 'turn:pick', id: r.id } }, r)) };
+    if (under) {
+      const urs = turnRows(under), got = [].concat(s.picks[under.id]);
+      Object.assign(view, { ask: under.ask || under.id, hint: under.hint || '', popup: p.ask || p.id, popupHint: p.hint || '', halves: false, faces: false,
+        under: urs.map((r) => Object.assign({ tag: '', about: '', art: '' }, r, { mark: got.indexOf(r.id) >= 0 ? 'picked' : '' })) });
+    }
+    // (a popup opened puts the cursor on its first row; closed by its back, on the row the pick under it had taken)
+    const had = !under && was ? rows.findIndex((r) => r.id === (turn.had || {})[p.id]) : -1;
+    MANA.pick(view, fresh, !fresh && (under || was) ? Math.max(0, had) : -1);
   }
   function turnPick(id) {
     const p = turn.T.picks[turn.s.at];
+    (turn.had || (turn.had = {}))[p.id] = id;
     if (p.max === 1) return turnStep({ pick: id });
     const d = turn.draft || (turn.draft = []), i = d.indexOf(id);
     if (i >= 0) d.splice(i, 1); else if (d.length < p.max) d.push(id);
@@ -3876,6 +4715,16 @@ const __mojFlowK = (function buildFlowKernel() {
   const start = cfg.startLevel ? LEVELS.find((l) => l.ref === cfg.startLevel) : null;
   if (start) { const st = FK.levelStep(FLOW, start.ref); if (st) enter(st); else launch(start); }
   else enter(FK.startOf(FLOW, flowCtx({ level: null })));
-})({"manifest":{"kind":"game","title":"Warlords of Mars","store":{"slices":[{"name":"hero","kind":"character"},{"name":"campaign","kind":"progression"},{"name":"hangar","kind":"flags"},{"name":"parts","kind":"inventory"},{"name":"wallet","kind":"inventory"}]},"levels":[{"title":"The Survey","ref":"sk_py0pw5ufz7-level-survey-0"},{"title":"The Escort","ref":"sk_py0pw5ufz7-level-escort-0","gate":{"completed":"sk_py0pw5ufz7-level-survey-0"}},{"title":"Bloomquarry","ref":"sk_py0pw5ufz7-level-bloomquarry-0","gate":{"completed":"sk_py0pw5ufz7-level-escort-0"}},{"title":"X2-A78","ref":"sk_py0pw5ufz7-level-prospect-0","gate":{"completed":"sk_py0pw5ufz7-level-bloomquarry-0"}}],"theme":{"bg":"#051119","panel":"#091a24","line":"#234456","ink":"#fbf0df","accent":"#42aadd","accent2":"#99bfff"},"shell":"play","ui":{"theme":{"from":"modern","name":"Field","tokens":{"ink":"#fbf0df","panel":"#091a24","line":"#234456","accent":"#42aadd","accent2":"#99bfff"},"frame":"hairline","corner":"square","plate":"flat","focus":"bar","motion":"ease","fills":"solid","scale":"compact","case":"none","halo":"shadow","slant":"none","transition":"fade","backdrop":"dim","material":"none","backing":"none","crest":"none","breakout":"none","overlay":"none","stage":"none","ornaments":[],"hud":"panel"}},"front":{"tagline":"The belt's rocks, pushed home by the company's frames","menu":["continue","play","levels","options"],"end":{"text":"End of the prologue"}},"music":{"menu":"sk_py0pw5ufz7-cue-menu"},"contractVersion":1},"levels":[{"ref":"sk_py0pw5ufz7-level-survey-0","title":"The Survey","gate":null,"src":"levels/sk_py0pw5ufz7-level-survey-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-survey-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Walk with Cole to the first beacon"},{"id":"t2","kind":"act","on":"lesson:move","text":"Walk the frame","pause":2},{"id":"t3","kind":"act","on":"lesson:look","text":"Look around","pause":2},{"id":"t4","kind":"act","on":"lesson:boost","text":"Boost: skate on the thrusters","pause":2},{"id":"t5","kind":"act","on":"lesson:quick-boost","text":"Quick boost: a sharp dash","pause":2},{"id":"t6","kind":"act","on":"lesson:jump","text":"Jump","pause":2},{"id":"t7","kind":"act","on":"lesson:climb","text":"Jump and hold to climb","pause":2},{"id":"t8","kind":"scan","text":"Back in the ring: hold while the scan confirms the hit","at":[-106.4,-162.68,14.68],"radius":40,"seconds":15,"planar":true,"found":"Carbonaceous rock: light, cheap, not worth the tow","pause":2},{"id":"t9","kind":"scan","text":"Beacon two: hit it and hold for the scan","at":[244.48,-23.96,-4.04],"radius":40,"seconds":15,"planar":true,"found":"Nickel-iron: dense, a good keel for the tow","pause":3},{"id":"t10","kind":"clear","text":"Three Rock Hydra survey drones: lock on and shoot them down","foes":["scout-1","scout-2","scout-3"],"pause":4,"again":[{"op":"spawn","who":"scout-1","at":[101.28,136.83,-38.9],"fresh":true},{"op":"spawn","who":"scout-2","at":[146.28,164.32,-31.2],"fresh":true},{"op":"spawn","who":"scout-3","at":[131.96,184.37,-39.27],"fresh":true}]},{"id":"t11","kind":"act","on":"lesson:assault-boost","text":"Assault boost: charge for beacon three","pause":3},{"id":"t12","kind":"scan","text":"Beacon three: hit it and hold for the scan","at":[-90.08,318.76,1.41],"radius":40,"seconds":15,"planar":true,"found":"A platinum seam under the crust: this is the rock","pause":1},{"id":"t13","kind":"clear","text":"Four more drones: the shoulders","foes":["pair-1","pair-2","pair-3","pair-4"],"pause":4,"again":[{"op":"spawn","who":"pair-1","at":[105.09,228.83,-26.45],"fresh":true},{"op":"spawn","who":"pair-2","at":[122.54,232.42,-22.18],"fresh":true},{"op":"spawn","who":"pair-3","at":[-36.39,214.02,4.76],"fresh":true},{"op":"spawn","who":"pair-4","at":[73.07,259.34,-6.5],"fresh":true}]},{"id":"t14","kind":"clear","text":"Hold the field","foes":["swarm-1","swarm-2","swarm-3","swarm-4","swarm-5","swarm-6","swarm-7","swarm-8"],"pause":3,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"swarm-1","at":[200.13,483.68,0.12],"fresh":true},{"op":"spawn","who":"swarm-2","at":[145.28,326.95,2.64],"fresh":true},{"op":"spawn","who":"swarm-3","at":[70.79,360.71,1.89],"fresh":true},{"op":"spawn","who":"swarm-4","at":[101.35,417.31,1.13],"fresh":true},{"op":"spawn","who":"swarm-5","at":[127.07,395.76,0.97],"fresh":true},{"op":"spawn","who":"swarm-6","at":[190,440.62,0.26],"fresh":true},{"op":"spawn","who":"swarm-7","at":[150.9,491.45,0.58],"fresh":true},{"op":"spawn","who":"swarm-8","at":[281.52,319.94,11.87],"fresh":true}]},{"id":"t15","kind":"clear","text":"The Rhino: bring it down","foes":["rhino"],"pause":4,"ops":[{"op":"spawn","who":"hunter","fresh":true}],"again":[{"op":"spawn","who":"rhino","at":[249.99,299.99,1.6],"fresh":true}]},{"id":"t16","kind":"act","on":"scene-end:outro","text":"Regroup with Cole","pause":2,"ops":[{"op":"spawn","who":"cole","at":[330.16,60.09,0.67]},{"op":"unhold","who":"cole"}]}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":40000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"The Survey","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 1","name":"The Survey"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-escort-0","title":"The Escort","gate":{"completed":"sk_py0pw5ufz7-level-survey-0"},"src":"levels/sk_py0pw5ufz7-level-escort-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-escort-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Stand by"},{"id":"t2","kind":"clear","text":"Drones on the candles: shoot them down","foes":["wave1-1","wave1-2","wave1-3","wave1-4","wave1-5","wave1-6","kites-1","kites-2"],"keep":["candle","candle2"],"pause":1,"again":[{"op":"spawn","who":"wave1-1","at":[-68.84,338.55,0],"fresh":true},{"op":"spawn","who":"wave1-2","at":[4.07,456.83,0.05],"fresh":true},{"op":"spawn","who":"wave1-3","at":[-14.87,263.86,44.78],"fresh":true},{"op":"spawn","who":"wave1-4","at":[-74.49,461.05,-1.26],"fresh":true},{"op":"spawn","who":"wave1-5","at":[-113.17,393.55,-0.07],"fresh":true},{"op":"spawn","who":"wave1-6","at":[-90.56,429.42,0.09],"fresh":true},{"op":"spawn","who":"kites-1","at":[165.36,384.15,0.04],"fresh":true},{"op":"spawn","who":"kites-2","at":[116.57,331.22,-0.02],"fresh":true}]},{"id":"t3","kind":"clear","text":"The second wave: keep them off the candles","foes":["wave2-1","wave2-2","wave2-3","wave2-4","wave2-5","wave2-6","wave2-7","wave2-8","wasps-1","wasps-2","wasps-3"],"keep":["candle","candle2"],"pause":4,"again":[{"op":"spawn","who":"wave2-1","at":[-410.72,246.45,5.36],"fresh":true},{"op":"spawn","who":"wave2-2","at":[-316.76,111.79,1.14],"fresh":true},{"op":"spawn","who":"wave2-3","at":[-358.35,198.37,-0.12],"fresh":true},{"op":"spawn","who":"wave2-4","at":[-389.03,171.07,0.12],"fresh":true},{"op":"spawn","who":"wave2-5","at":[-303.68,116.97,0.48],"fresh":true},{"op":"spawn","who":"wave2-6","at":[-223.65,211.23,20.42],"fresh":true},{"op":"spawn","who":"wave2-7","at":[-209.92,270.04,-0.59],"fresh":true},{"op":"spawn","who":"wave2-8","at":[-372.12,123.99,5.2],"fresh":true},{"op":"spawn","who":"wasps-1","at":[317.68,201.1,4.67],"fresh":true},{"op":"spawn","who":"wasps-2","at":[280.48,218.96,3.87],"fresh":true},{"op":"spawn","who":"wasps-3","at":[270.86,197.16,4.33],"fresh":true}]},{"id":"t4","kind":"clear","text":"Spider bots crawling for the candles: stop them","foes":["crawl-w-1","crawl-w-2","crawl-w-3","crawl-w-4","crawl-w-5","crawl-w-6","crawl-w-7","crawl-w-8","crawl-e-1","crawl-e-2","crawl-e-3","crawl-e-4","crawl-e-5","crawl-e-6","crawl-e-7","crawl-e-8"],"keep":["candle","candle2"],"pause":4,"again":[{"op":"spawn","who":"crawl-w-1","at":[-233.77,-49.09,0.95],"fresh":true},{"op":"spawn","who":"crawl-w-2","at":[-365.55,-54.38,9.2],"fresh":true},{"op":"spawn","who":"crawl-w-3","at":[-354.17,25.62,6.2],"fresh":true},{"op":"spawn","who":"crawl-w-4","at":[-356.7,-50.07,11.03],"fresh":true},{"op":"spawn","who":"crawl-w-5","at":[-258.31,-72.16,0.21],"fresh":true},{"op":"spawn","who":"crawl-w-6","at":[-382.51,-62.92,10.18],"fresh":true},{"op":"spawn","who":"crawl-w-7","at":[-351.98,-47.5,28.02],"fresh":true},{"op":"spawn","who":"crawl-w-8","at":[-350.34,-71.1,0.06],"fresh":true},{"op":"spawn","who":"crawl-e-1","at":[331.4,-103.46,10.28],"fresh":true},{"op":"spawn","who":"crawl-e-2","at":[217.99,-135.36,10.17],"fresh":true},{"op":"spawn","who":"crawl-e-3","at":[207.85,-49.63,9.2],"fresh":true},{"op":"spawn","who":"crawl-e-4","at":[268.07,-39.74,9.1],"fresh":true},{"op":"spawn","who":"crawl-e-5","at":[284.07,-59.66,9.63],"fresh":true},{"op":"spawn","who":"crawl-e-6","at":[305.31,-144.22,9.61],"fresh":true},{"op":"spawn","who":"crawl-e-7","at":[252.44,-50.89,9.41],"fresh":true},{"op":"spawn","who":"crawl-e-8","at":[212.97,-130.67,10.18],"fresh":true}]},{"id":"t5","kind":"clear","text":"The patrol ship: take out its lift pods to bring it down","foes":["patrol-pod-1","patrol-pod-2","patrol-pod-3","patrol-pod-4"],"keep":["candle","candle2"],"pause":3,"ops":[{"op":"spawn","who":"patrol-pod-1","fresh":true},{"op":"spawn","who":"patrol-pod-2","fresh":true},{"op":"spawn","who":"patrol-pod-3","fresh":true},{"op":"spawn","who":"patrol-pod-4","fresh":true},{"op":"spawn","who":"patrol-gun-1","fresh":true},{"op":"spawn","who":"patrol-gun-2","fresh":true},{"op":"spawn","who":"patrol-gun-3","fresh":true},{"op":"spawn","who":"patrol","fresh":true}],"again":[{"op":"spawn","who":"patrol-pod-1","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-2","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-3","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-4","at":[-4.4,249.4,44.86],"fresh":true}]},{"id":"t6","kind":"act","on":"scene-end:shipfall","text":"Stand by"},{"id":"t7","kind":"act","on":"scene-end:duel","text":"Regroup with Cole","ops":[{"op":"spawn","who":"hound","fresh":true},{"op":"spawn","who":"anvil","fresh":true}]},{"id":"t8","kind":"clear","text":"Focus fire with Cole: the light frame","foes":["hound"],"keep":["candle","candle2"],"pause":1,"again":[{"op":"spawn","who":"hound","at":[97.6,208.6,1.67],"fresh":true}]},{"id":"t9","kind":"clear","text":"The heavy frame: break it, then punish it","foes":["anvil"],"keep":["candle","candle2"],"pause":2,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"anvil","at":[158.8,188.2,3.79],"fresh":true}]},{"id":"t10","kind":"act","on":"scene-end:outro","text":"Hold position","pause":2}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":65000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"The Escort","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 2","name":"The Escort"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-bloomquarry-0","title":"Bloomquarry","gate":{"completed":"sk_py0pw5ufz7-level-escort-0"},"src":"levels/sk_py0pw5ufz7-level-bloomquarry-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-bloomquarry-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:dock","text":"Docking at Bloomquarry"},{"id":"t2","kind":"act","on":"garage:sortie","text":"Fit your frame in the hangar"}],"say":"line","quiet":true},{"kind":"fail-on-death","of":"body"}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"},{"slice":"parts"},{"slice":"wallet"}],"produces":{"events":[{"type":"setFlag","slice":"hangar"},{"type":"consume","slice":"wallet"},{"type":"grant","slice":"parts"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"Bloomquarry","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 3","name":"Bloomquarry"}},"on":{"objectives:done":{"end":"success"},"dead":{"end":"fail"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-prospect-0","title":"X2-A78","gate":{"completed":"sk_py0pw5ufz7-level-bloomquarry-0"},"src":"levels/sk_py0pw5ufz7-level-prospect-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-prospect-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Stand by"},{"id":"t2","kind":"clear","text":"Clear the drone picket","foes":["pickets-1","pickets-2","pickets-3","pickets-4","pickets-5"],"pause":1,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"pickets-1","at":[-132.86,-67.16,0.37],"fresh":true},{"op":"spawn","who":"pickets-2","at":[-158.76,-22.94,12.32],"fresh":true},{"op":"spawn","who":"pickets-3","at":[-52.61,18.97,14.88],"fresh":true},{"op":"spawn","who":"pickets-4","at":[-148.1,-44.61,4.48],"fresh":true},{"op":"spawn","who":"pickets-5","at":[-26.26,-5.83,7.32],"fresh":true}]},{"id":"t3","kind":"clear","text":"Clear the refinery's escort","foes":["crawlers-1","crawlers-2","crawlers-3","crawlers-4","crawlers-5","crawlers-6","jackals-1","jackals-2","jackals-3"],"pause":2,"again":[{"op":"spawn","who":"crawlers-1","at":[38.21,218.88,4.75],"fresh":true},{"op":"spawn","who":"crawlers-2","at":[54.87,201.78,5.88],"fresh":true},{"op":"spawn","who":"crawlers-3","at":[126.99,155.4,24.64],"fresh":true},{"op":"spawn","who":"crawlers-4","at":[136.45,103.96,7.44],"fresh":true},{"op":"spawn","who":"crawlers-5","at":[74.36,67.28,6.38],"fresh":true},{"op":"spawn","who":"crawlers-6","at":[81.4,71.9,6.46],"fresh":true},{"op":"spawn","who":"jackals-1","at":[-106.42,209.9,1.17],"fresh":true},{"op":"spawn","who":"jackals-2","at":[-111.8,143.85,-0.09],"fresh":true},{"op":"spawn","who":"jackals-3","at":[-86.21,119.97,3.13],"fresh":true}]},{"id":"t4","kind":"reach","text":"Close on the refinery","at":[-4.4,143.32,5.98],"radius":40,"planar":true},{"id":"t5","kind":"act","on":"scene-end:fortress","text":"Stand by","ops":[{"op":"spawn","who":"refinery-gun-1","fresh":true},{"op":"spawn","who":"refinery-gun-2","fresh":true},{"op":"spawn","who":"refinery-gun-3","fresh":true},{"op":"spawn","who":"refinery-gun-4","fresh":true},{"op":"spawn","who":"refinery-cell-1","fresh":true},{"op":"spawn","who":"refinery-cell-2","fresh":true},{"op":"spawn","who":"refinery-cell-3","fresh":true},{"op":"spawn","who":"refinery-shell","fresh":true}]},{"id":"t6","kind":"clear","text":"Knock out its guns","foes":["refinery-gun-1","refinery-gun-2","refinery-gun-3","refinery-gun-4"],"pause":1,"ops":[{"op":"expose","who":"refinery-gun-1"},{"op":"expose","who":"refinery-gun-2"},{"op":"expose","who":"refinery-gun-3"},{"op":"expose","who":"refinery-gun-4"}],"again":[{"op":"spawn","who":"refinery-gun-1","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-2","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-3","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-4","at":[-4.4,208.6,2.61],"fresh":true}]},{"id":"t7","kind":"clear","text":"Its power cells: shut fortress mode down","foes":["refinery-cell-1","refinery-cell-2","refinery-cell-3"],"pause":2,"ops":[{"op":"expose","who":"refinery-cell-1"},{"op":"expose","who":"refinery-cell-2"},{"op":"expose","who":"refinery-cell-3"}],"again":[{"op":"spawn","who":"refinery-cell-1","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-cell-2","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-cell-3","at":[-4.4,208.6,2.61],"fresh":true}]},{"id":"t8","kind":"hold","text":"Hold the refinery while the boarding crew goes in","seconds":25,"ops":[{"op":"spawn","who":"wasps-1","fresh":true},{"op":"spawn","who":"wasps-2","fresh":true},{"op":"spawn","who":"wasps-3","fresh":true}]},{"id":"t9","kind":"act","on":"scene-end:captured","text":"Hold position","pause":1}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":120000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"X2-A78","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 4","name":"X2-A78"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}}],"theme":{"accent":"#42aadd","accent2":"#99bfff","ink":"#fbf0df","bg":"#051119","panel":"#091a24","line":"#234456"},"playtest":false,"startLevel":null,"screens":"assets/sk_py0pw5ufz7-cue-menu.wav","wire":{"version":1,"ready":"game-ready","init":"game-init","outcome":"game-outcome","audio":"game-audio","pause":"game-pause","controls":"game-controls","menu":"game-menu","gamepad":"game-gamepad","seats":"game-seats","shown":"game-shown","loading":"game-loading","cardDone":"game-card-done","sceneEnd":"game-scene-end"},"pauseButtons":[9],"front":{"art":null,"layout":"center","tagline":"The belt's rocks, pushed home by the company's frames","menu":["continue","play","levels","options"],"credits":null,"end":{"text":"End of the prologue","credits":false}},"flow":{"start":"title","home":"title","steps":{"title":{"kind":"screen","screen":"title","on":{"continue":"$continue","play":"$first","levels":"levels","options":"options"}},"options":{"kind":"screen","screen":"options","on":{"back":"title"}},"levels":{"kind":"screen","screen":"levels","on":{"pick":"$picked","back":"title"}},"play":{"kind":"level","level":"$any","on":{"won":[{"when":"complete","go":"end"},"result"],"lost":"result","left":"result"}},"result":{"kind":"screen","screen":"result","on":{"next":"$next","again":"$again","home":"title"}},"end":{"kind":"screen","screen":"end","on":{"done":"title"}}}},"mana":{"spec":{"screens":{"attract":{"use":"attract-screen","props":{"title":{"bind":"ui.title"},"prompt":{"bind":"ui.press"},"then":{"emit":"press"},"letters":"rise"}},"title":{"use":"title-screen","props":{"title":{"bind":"ui.title"},"subtitle":{"bind":"ui.tagline"},"items":{"bind":"ui.menu"},"version":{"bind":"ui.version"},"letters":"rise"}},"levels":{"use":"mode-select","props":{"title":{"bind":"ui.levelsTitle"},"modes":{"bind":"ui.levels"}}},"options":{"use":"options-screen","props":{"title":{"bind":"ui.optionsTitle"},"sections":[{"label":"Audio","fields":[{"kind":"toggle","label":"Sound","var":"ui.settings.sound"}]}]}},"credits":{"use":"screen","props":{"title":{"bind":"ui.title"},"place":"center"},"children":[{"use":"window","children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"bind":"ui.credits"},"row":{"use":"stack","props":{"gap":"tight"},"children":[{"use":"text","props":{"value":{"item":"role"},"role":"label"}},{"use":"text","props":{"value":{"item":"names"}}}]}}},{"use":"button","props":{"label":{"word":"done"}},"on":{"accept":{"emit":"done"}}}]}]}]},"end":{"use":"screen","props":{"place":"center"},"children":[{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"text","props":{"value":{"bind":"ui.endMark"},"role":"heading"}},{"use":"text","props":{"value":{"bind":"ui.endText"},"role":"display"}},{"use":"text","props":{"value":{"bind":"ui.title"},"role":"caption"}},{"use":"button","props":{"label":{"word":"continue"}},"on":{"accept":{"emit":"done"}}}]}]},"result":{"use":"results-screen","props":{"outcome":{"bind":"ui.result.outcome"},"stats":{"bind":"ui.result.stats"},"rank":{"bind":"ui.result.rank"},"items":{"bind":"ui.result.items"},"bare":{"bind":"ui.result.bare"}}},"pause":{"use":"pause-menu","props":{"title":{"bind":"ui.pause.title"},"sub":{"bind":"ui.pause.sub"},"items":{"bind":"ui.pause.items"},"aside":{"bind":"ui.pause.aside"}}},"controls":{"use":"screen","props":{"title":{"bind":"ui.pause.controlsTitle"},"layer":"modal","place":"left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"bind":"ui.pause.rows"},"row":{"use":"stack","props":{"dir":"row","align":"center","gap":"normal"},"children":[{"use":"badge","props":{"value":{"item":"keys"},"variant":"strong"}},{"use":"text","props":{"value":{"item":"does"}}}]}}},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}]}]},"loading":{"use":"loading-screen","props":{"place":{"bind":"ui.load.place"},"progress":{"bind":"ui.load.progress"},"step":{"bind":"ui.load.step"},"ready":{"bind":"ui.load.ready"},"auto":true,"then":{"emit":"loaded"}}}},"hud":{"use":"hud","children":[{"use":"region","props":{"at":"center","variant":"bare"},"children":[{"use":"moments","props":{"rows":{"bind":"ui.moments"},"as":"banner","hold":1.6,"read":0.6}}]},{"use":"region","props":{"at":"top-right","variant":"bare"},"when":{"bind":"ui.playing"},"children":[{"use":"button","props":{"label":"☰"},"on":{"accept":{"emit":"pause:open"}}}]}]},"defs":{"attract-screen":{"params":["title","prompt","then","letters"],"node":{"use":"screen","props":{"layer":"overlay","place":"center","press":"any"},"children":[{"use":"image","props":{"label":{"word":"keyArt"},"ratio":"backdrop"}},{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"text","props":{"value":{"param":"title"},"role":"display","letters":{"param":"letters"}}},{"use":"button","props":{"label":{"param":"prompt"}},"on":{"accept":{"param":"then"}}}]}]}},"title-screen":{"params":["title","subtitle","items","version","letters","bare"],"node":{"use":"screen","props":{"layer":"overlay","place":"left"},"children":[{"use":"image","props":{"label":{"word":"keyArt"},"ratio":"backdrop"}},{"use":"stack","props":{"gap":"loose","align":"start"},"children":[{"use":"stack","props":{"gap":"tight","align":"start"},"children":[{"use":"text","props":{"value":{"param":"title"},"role":"display","letters":{"param":"letters"}}},{"use":"text","props":{"value":{"param":"subtitle"},"role":"label"}}]},{"use":"window","props":{"variant":"ghost"},"unless":{"param":"bare"},"children":[{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]},{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}},"when":{"param":"bare"}}]},{"use":"region","props":{"at":"bottom-left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"text","props":{"value":{"param":"version"},"role":"caption"}}]}]}]}},"loading-screen":{"params":["place","progress","step","tips","tip","ready","error","auto","then","retry","quit","cancel"],"node":{"use":"screen","props":{"layer":"overlay","place":"full"},"children":[{"use":"stack","props":{"gap":"loose"},"children":[{"use":"image","props":{"label":{"word":"keyArtPlace"},"ratio":"banner"}},{"use":"stack","props":{"gap":"tight"},"children":[{"use":"text","props":{"value":{"word":"loading"},"role":"heading"}},{"use":"text","props":{"value":{"param":"place"},"role":"title"}}]},{"use":"loader","props":{"progress":{"param":"progress"},"step":{"param":"step"},"tips":{"param":"tips"},"tip":{"param":"tip"},"ready":{"param":"ready"},"error":{"param":"error"},"auto":{"param":"auto"}},"on":{"done":{"param":"then"}}},{"use":"stack","props":{"dir":"row","gap":"normal"},"unless":{"param":"error"},"children":[{"use":"stack","unless":{"param":"auto"},"children":[{"use":"button","props":{"label":{"word":"continue"}},"when":{"param":"ready"},"on":{"accept":{"param":"then"}}}]}]},{"use":"stack","props":{"dir":"row","gap":"normal"},"when":{"param":"error"},"children":[{"use":"button","props":{"label":{"word":"retry"}},"on":{"accept":{"param":"retry"}}},{"use":"button","props":{"label":{"word":"quitToTitle"}},"on":{"accept":{"param":"quit"}}}]}]}],"on":{"back":[{"param":"cancel"}]}}},"mode-select":{"params":["title","modes"],"node":{"use":"screen","props":{"title":{"param":"title"},"place":"full"},"children":[{"use":"split","children":[{"use":"window","props":{"title":{"word":"modes"}},"children":[{"use":"list","id":"modes","props":{"rows":{"param":"modes"},"row":{"use":"stack","props":{"dir":"row","align":"apart"},"children":[{"use":"text","props":{"value":{"item":"name"},"role":"heading"}},{"use":"badge","props":{"value":{"item":"players"}}}]}},"on":{"accept":{"item":"then"}}}]},{"use":"window","children":[{"use":"stack","children":[{"use":"image","props":{"label":{"pick":"modes.name"}}},{"use":"text","props":{"value":{"pick":"modes.name"},"role":"title"}},{"use":"text","props":{"value":{"pick":"modes.about"}}},{"use":"stat","props":{"label":{"word":"players"},"value":{"pick":"modes.players"}}}]}]}]},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}},"pause-menu":{"params":["title","sub","items","aside"],"node":{"use":"screen","props":{"title":{"param":"title"},"layer":"modal","place":"left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"stack","children":[{"use":"text","props":{"value":{"param":"sub"},"role":"label"},"when":{"param":"sub"}},{"use":"list","id":"pause","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]}]},{"use":"region","props":{"at":"right","variant":"bare"},"when":{"param":"aside"},"children":[{"use":"stack","props":{"gap":"loose","align":"end"},"children":[{"use":"each","props":{"rows":{"param":"aside"},"row":{"use":"stack","props":{"gap":"tight","align":"end"},"children":[{"use":"text","props":{"value":{"item":"label"},"role":"caption"}},{"use":"text","props":{"value":{"item":"value"},"role":"heading"}}]}}}]}]},{"use":"legend","props":{"rows":[{"action":"accept","label":{"word":"select"}},{"action":"back","label":{"word":"resume"}}]}}]}},"options-screen":{"params":["title","sections"],"node":{"use":"screen","props":{"title":{"param":"title"},"layer":"modal","place":"center"},"children":[{"use":"window","children":[{"use":"stack","children":[{"use":"tabs","props":{"pages":{"param":"sections"},"page":{"use":"each","props":{"rows":{"item":"fields"},"row":{"use":"field","props":{"kind":{"item":"kind"},"label":{"item":"label"},"value":{"bind":{"item":"var"}},"options":{"item":"options"},"min":{"item":"min"},"max":{"item":"max"},"step":{"item":"step"},"keys":{"item":"keys"}}}}}}},{"use":"language"},{"use":"stack","props":{"dir":"row"},"children":[{"use":"button","props":{"label":{"word":"resetDefaults"}},"on":{"accept":{"emit":"options:reset"}}},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}]}]},{"use":"legend","props":{"rows":[{"actions":["left","right"],"label":{"word":"change"}},{"actions":["tabPrev","tabNext"],"label":{"word":"tabs"}},{"action":"back","label":{"word":"back"}}]}}]}},"results-screen":{"params":["outcome","stats","rank","items","bare"],"node":{"use":"screen","props":{"layer":"modal","place":"center"},"children":[{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"banner","props":{"value":{"param":"outcome"}}},{"use":"window","unless":{"param":"bare"},"children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"param":"stats"},"row":{"use":"stat","props":{"label":{"item":"label"},"value":{"item":"value"},"count":true}}}},{"use":"divider","when":{"param":"rank"}},{"use":"stack","props":{"dir":"row","align":"apart"},"when":{"param":"rank"},"children":[{"use":"text","props":{"value":{"word":"rank"},"role":"heading"}},{"use":"badge","props":{"value":{"param":"rank"},"variant":"stamp"}}]}]}]},{"use":"window","props":{"variant":"ghost"},"children":[{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]}]}]}}}},"glyphs":{"keys":{"up":"↑","down":"↓","left":"←","right":"→","accept":"Enter","back":"Esc","tabNext":"]","tabPrev":"[","moveForward":"W","moveBack":"S","turnLeft":"A","turnRight":"D","strafeLeft":"Q","strafeRight":"E","jump":"Space","descend":"Shift","kneel":"X","boost":"F","walk":"Z","tackle":"Shift","special":"Q","guard":"Shift","modifier":"Ctrl","cycleWeapon":"R","weapon1":"1","weapon2":"2","weapon3":"3","weapon4":"4","weapon5":"5","missile":"R","flare":"X","lock":"C","swapSuit":"T","transform":"B","aiToggle":"G","reverseView":"V","spectateNext":"Tab","spectateLock":"F","pause":"Esc","useItem":"F","interact":"E"},"pad":{"xbox":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"A","back":"B","tabNext":"RB","tabPrev":"LB","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"A","kneel":"B","boost":"LT","tackle":"Y","fire":"RT","light":"X","heavy":"Y","special":"B","guard":"LB","modifier":"RT","cycleWeapon":"RB","missile":"RB","flare":"LB","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"select","reverseView":"D-pad ↓","spectateNext":"RB","spectateLock":"A","pause":"start","useItem":"X","interact":"X"},"playstation":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"✕","back":"◯","tabNext":"R1","tabPrev":"L1","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"✕","kneel":"◯","boost":"L2","tackle":"△","fire":"R2","light":"□","heavy":"△","special":"◯","guard":"L1","modifier":"R2","cycleWeapon":"R1","missile":"R1","flare":"L1","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"share","reverseView":"D-pad ↓","spectateNext":"R1","spectateLock":"✕","pause":"options","useItem":"□","interact":"□"},"nintendo":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"A","back":"B","tabNext":"R","tabPrev":"L","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"B","kneel":"A","boost":"ZL","tackle":"X","fire":"ZR","light":"Y","heavy":"X","special":"A","guard":"L","modifier":"ZR","cycleWeapon":"R","missile":"R","flare":"L","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"−","reverseView":"D-pad ↓","spectateNext":"R","spectateLock":"B","pause":"+","useItem":"Y","interact":"Y"}},"xr":{"up":"right thumbstick ↑","down":"right thumbstick ↓","left":"right thumbstick ←","right":"right thumbstick →","accept":"A","back":"B","tabNext":"right grip","tabPrev":"left grip","moveForward":"left thumbstick ↑","moveBack":"left thumbstick ↓","turnLeft":"right thumbstick ←","turnRight":"right thumbstick →","strafeLeft":"left thumbstick ←","strafeRight":"left thumbstick →","jump":"A","kneel":"B","boost":"left trigger","tackle":"X","fire":"right trigger","cycleWeapon":"right grip","lock":"right thumbstick click","swapSuit":"Y","interact":"left grip"}},"controls":{"keys":{"ArrowUp":"up","KeyW":"up","ArrowDown":"down","KeyS":"down","ArrowLeft":"left","KeyA":"left","ArrowRight":"right","KeyD":"right","Enter":"accept","Space":"accept","Escape":"back","Backspace":"back","BracketRight":"tabNext","BracketLeft":"tabPrev","KeyE":"accept","Numpad8":"up","Shift+Tab":"up","Numpad2":"down","Tab":"down","Numpad4":"left","Numpad6":"right","NumpadEnter":"accept","Numpad5":"accept","Numpad0":"back","PageDown":"tabNext","NumpadAdd":"tabNext","PageUp":"tabPrev","NumpadSubtract":"tabPrev"},"pad":{"xbox":{"b":{"0":"accept","1":"back","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]},"playstation":{"b":{"0":"accept","1":"back","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]},"nintendo":{"b":{"0":"back","1":"accept","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]}}}}}, K);
+})({"manifest":{"kind":"game","title":"Warlords of Mars","store":{"slices":[{"name":"hero","kind":"character"},{"name":"campaign","kind":"progression"},{"name":"hangar","kind":"flags"},{"name":"parts","kind":"inventory"},{"name":"wallet","kind":"inventory"}]},"levels":[{"title":"The Survey","ref":"sk_py0pw5ufz7-level-survey-0"},{"title":"The Escort","ref":"sk_py0pw5ufz7-level-escort-0","gate":{"completed":"sk_py0pw5ufz7-level-survey-0"}},{"title":"Bloomquarry","ref":"sk_py0pw5ufz7-level-bloomquarry-0","gate":{"completed":"sk_py0pw5ufz7-level-escort-0"}},{"title":"X2-A78","ref":"sk_py0pw5ufz7-level-prospect-0","gate":{"completed":"sk_py0pw5ufz7-level-bloomquarry-0"}}],"theme":{"bg":"#051119","panel":"#091a24","line":"#234456","ink":"#fbf0df","accent":"#42aadd","accent2":"#99bfff"},"shell":"play","ui":{"theme":{"from":"modern","name":"Field","tokens":{"ink":"#fbf0df","panel":"#091a24","line":"#234456","accent":"#42aadd","accent2":"#99bfff"},"frame":"hairline","corner":"square","plate":"flat","focus":"bar","motion":"ease","fills":"solid","scale":"compact","case":"none","halo":"shadow","slant":"none","transition":"fade","backdrop":"dim","material":"none","backing":"none","crest":"none","breakout":"none","overlay":"none","stage":"none","ornaments":[],"hud":"panel"},"languages":{"en":{"levels":"Mission board","options":"Systems","about.sk_py0pw5ufz7-level-survey-0":"Scan three rocks and set the Roman Candles with Cole.","about.sk_py0pw5ufz7-level-escort-0":"Keep the Candles burning as the Iron Rose moves the tow.","about.sk_py0pw5ufz7-level-bloomquarry-0":"Spend your pay and refit the frame at the company yard.","about.sk_py0pw5ufz7-level-prospect-0":"Find Rock Hydra’s mobile refinery and bring it back intact."}}},"front":{"tagline":"The belt's rocks, pushed home by the company's frames","menu":["continue","play","levels","options"],"end":{"text":"End of the prologue"},"stage":{"composition":"hero-pose","direction":{"style":"terminal","focus":[0.69,0.43]}}},"music":{"menu":"sk_py0pw5ufz7-cue-menu"},"contractVersion":1},"levels":[{"ref":"sk_py0pw5ufz7-level-survey-0","title":"The Survey","gate":null,"src":"levels/sk_py0pw5ufz7-level-survey-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-survey-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Walk with Cole to the first beacon"},{"id":"t2","kind":"act","on":"lesson:move","text":"Walk the frame","pause":2},{"id":"t3","kind":"act","on":"lesson:look","text":"Look around","pause":2},{"id":"t4","kind":"act","on":"lesson:boost","text":"Boost: skate on the thrusters","pause":2},{"id":"t5","kind":"act","on":"lesson:quick-boost","text":"Quick boost: a sharp dash","pause":2},{"id":"t6","kind":"act","on":"lesson:jump","text":"Jump","pause":2},{"id":"t7","kind":"act","on":"lesson:climb","text":"Jump and hold to climb","pause":2},{"id":"t8","kind":"scan","text":"Back in the ring: hold while the scan confirms the hit","at":[-106.4,-162.68,14.68],"radius":40,"seconds":15,"planar":true,"found":"Carbonaceous rock: light, cheap, not worth the tow","pause":2},{"id":"t9","kind":"scan","text":"Beacon two: hit it and hold for the scan","at":[244.48,-23.96,-4.04],"radius":40,"seconds":15,"planar":true,"found":"Nickel-iron: dense, a good keel for the tow","pause":3},{"id":"t10","kind":"clear","text":"Three Rock Hydra survey drones: lock on and shoot them down","foes":["scout-1","scout-2","scout-3"],"pause":4,"again":[{"op":"spawn","who":"scout-1","at":[101.28,136.83,-38.9],"fresh":true},{"op":"spawn","who":"scout-2","at":[146.28,164.32,-31.2],"fresh":true},{"op":"spawn","who":"scout-3","at":[131.96,184.37,-39.27],"fresh":true}]},{"id":"t11","kind":"act","on":"lesson:assault-boost","text":"Assault boost: charge for beacon three","pause":3},{"id":"t12","kind":"scan","text":"Beacon three: hit it and hold for the scan","at":[-90.08,318.76,1.41],"radius":40,"seconds":15,"planar":true,"found":"A platinum seam under the crust: this is the rock","pause":1},{"id":"t13","kind":"clear","text":"Four more drones: the shoulders","foes":["pair-1","pair-2","pair-3","pair-4"],"pause":4,"again":[{"op":"spawn","who":"pair-1","at":[105.09,228.83,-26.45],"fresh":true},{"op":"spawn","who":"pair-2","at":[122.54,232.42,-22.18],"fresh":true},{"op":"spawn","who":"pair-3","at":[-36.39,214.02,4.76],"fresh":true},{"op":"spawn","who":"pair-4","at":[73.07,259.34,-6.5],"fresh":true}]},{"id":"t14","kind":"clear","text":"Hold the field","foes":["swarm-1","swarm-2","swarm-3","swarm-4","swarm-5","swarm-6","swarm-7","swarm-8"],"pause":3,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"swarm-1","at":[200.13,483.68,0.12],"fresh":true},{"op":"spawn","who":"swarm-2","at":[145.28,326.95,2.64],"fresh":true},{"op":"spawn","who":"swarm-3","at":[70.79,360.71,1.89],"fresh":true},{"op":"spawn","who":"swarm-4","at":[101.35,417.31,1.13],"fresh":true},{"op":"spawn","who":"swarm-5","at":[127.07,395.76,0.97],"fresh":true},{"op":"spawn","who":"swarm-6","at":[190,440.62,0.26],"fresh":true},{"op":"spawn","who":"swarm-7","at":[150.9,491.45,0.58],"fresh":true},{"op":"spawn","who":"swarm-8","at":[281.52,319.94,11.87],"fresh":true}]},{"id":"t15","kind":"clear","text":"The Rhino: bring it down","foes":["rhino"],"pause":4,"ops":[{"op":"spawn","who":"hunter","fresh":true}],"again":[{"op":"spawn","who":"rhino","at":[249.99,299.99,1.6],"fresh":true}]},{"id":"t16","kind":"act","on":"scene-end:outro","text":"Regroup with Cole","pause":2,"ops":[{"op":"spawn","who":"cole","at":[330.16,60.09,0.67]},{"op":"unhold","who":"cole"}]}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":40000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"The Survey","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 1","name":"The Survey"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-escort-0","title":"The Escort","gate":{"completed":"sk_py0pw5ufz7-level-survey-0"},"src":"levels/sk_py0pw5ufz7-level-escort-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-escort-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Stand by"},{"id":"t2","kind":"clear","text":"Drones on the candles: shoot them down","foes":["wave1-1","wave1-2","wave1-3","wave1-4","wave1-5","wave1-6","kites-1","kites-2"],"keep":["candle","candle2"],"pause":1,"again":[{"op":"spawn","who":"wave1-1","at":[-68.84,338.55,0],"fresh":true},{"op":"spawn","who":"wave1-2","at":[4.07,456.83,0.05],"fresh":true},{"op":"spawn","who":"wave1-3","at":[-14.87,263.86,44.78],"fresh":true},{"op":"spawn","who":"wave1-4","at":[-74.49,461.05,-1.26],"fresh":true},{"op":"spawn","who":"wave1-5","at":[-113.17,393.55,-0.07],"fresh":true},{"op":"spawn","who":"wave1-6","at":[-90.56,429.42,0.09],"fresh":true},{"op":"spawn","who":"kites-1","at":[165.36,384.15,0.04],"fresh":true},{"op":"spawn","who":"kites-2","at":[116.57,331.22,-0.02],"fresh":true}]},{"id":"t3","kind":"clear","text":"The second wave: keep them off the candles","foes":["wave2-1","wave2-2","wave2-3","wave2-4","wave2-5","wave2-6","wave2-7","wave2-8","wasps-1","wasps-2","wasps-3"],"keep":["candle","candle2"],"pause":4,"again":[{"op":"spawn","who":"wave2-1","at":[-410.72,246.45,5.36],"fresh":true},{"op":"spawn","who":"wave2-2","at":[-316.76,111.79,1.14],"fresh":true},{"op":"spawn","who":"wave2-3","at":[-358.35,198.37,-0.12],"fresh":true},{"op":"spawn","who":"wave2-4","at":[-389.03,171.07,0.12],"fresh":true},{"op":"spawn","who":"wave2-5","at":[-303.68,116.97,0.48],"fresh":true},{"op":"spawn","who":"wave2-6","at":[-223.65,211.23,20.42],"fresh":true},{"op":"spawn","who":"wave2-7","at":[-209.92,270.04,-0.59],"fresh":true},{"op":"spawn","who":"wave2-8","at":[-372.12,123.99,5.2],"fresh":true},{"op":"spawn","who":"wasps-1","at":[317.68,201.1,4.67],"fresh":true},{"op":"spawn","who":"wasps-2","at":[280.48,218.96,3.87],"fresh":true},{"op":"spawn","who":"wasps-3","at":[270.86,197.16,4.33],"fresh":true}]},{"id":"t4","kind":"clear","text":"Spider bots crawling for the candles: stop them","foes":["crawl-w-1","crawl-w-2","crawl-w-3","crawl-w-4","crawl-w-5","crawl-w-6","crawl-w-7","crawl-w-8","crawl-e-1","crawl-e-2","crawl-e-3","crawl-e-4","crawl-e-5","crawl-e-6","crawl-e-7","crawl-e-8"],"keep":["candle","candle2"],"pause":4,"again":[{"op":"spawn","who":"crawl-w-1","at":[-233.77,-49.09,0.95],"fresh":true},{"op":"spawn","who":"crawl-w-2","at":[-365.55,-54.38,9.2],"fresh":true},{"op":"spawn","who":"crawl-w-3","at":[-354.17,25.62,6.2],"fresh":true},{"op":"spawn","who":"crawl-w-4","at":[-356.7,-50.07,11.03],"fresh":true},{"op":"spawn","who":"crawl-w-5","at":[-258.31,-72.16,0.21],"fresh":true},{"op":"spawn","who":"crawl-w-6","at":[-382.51,-62.92,10.18],"fresh":true},{"op":"spawn","who":"crawl-w-7","at":[-351.98,-47.5,28.02],"fresh":true},{"op":"spawn","who":"crawl-w-8","at":[-350.34,-71.1,0.06],"fresh":true},{"op":"spawn","who":"crawl-e-1","at":[331.4,-103.46,10.28],"fresh":true},{"op":"spawn","who":"crawl-e-2","at":[217.99,-135.36,10.17],"fresh":true},{"op":"spawn","who":"crawl-e-3","at":[207.85,-49.63,9.2],"fresh":true},{"op":"spawn","who":"crawl-e-4","at":[268.07,-39.74,9.1],"fresh":true},{"op":"spawn","who":"crawl-e-5","at":[284.07,-59.66,9.63],"fresh":true},{"op":"spawn","who":"crawl-e-6","at":[305.31,-144.22,9.61],"fresh":true},{"op":"spawn","who":"crawl-e-7","at":[252.44,-50.89,9.41],"fresh":true},{"op":"spawn","who":"crawl-e-8","at":[212.97,-130.67,10.18],"fresh":true}]},{"id":"t5","kind":"clear","text":"The patrol ship: take out its lift pods to bring it down","foes":["patrol-pod-1","patrol-pod-2","patrol-pod-3","patrol-pod-4"],"keep":["candle","candle2"],"pause":3,"ops":[{"op":"spawn","who":"patrol-pod-1","fresh":true},{"op":"spawn","who":"patrol-pod-2","fresh":true},{"op":"spawn","who":"patrol-pod-3","fresh":true},{"op":"spawn","who":"patrol-pod-4","fresh":true},{"op":"spawn","who":"patrol-gun-1","fresh":true},{"op":"spawn","who":"patrol-gun-2","fresh":true},{"op":"spawn","who":"patrol-gun-3","fresh":true},{"op":"spawn","who":"patrol","fresh":true}],"again":[{"op":"spawn","who":"patrol-pod-1","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-2","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-3","at":[-4.4,249.4,44.86],"fresh":true},{"op":"spawn","who":"patrol-pod-4","at":[-4.4,249.4,44.86],"fresh":true}]},{"id":"t6","kind":"act","on":"scene-end:shipfall","text":"Stand by"},{"id":"t7","kind":"act","on":"scene-end:duel","text":"Regroup with Cole","ops":[{"op":"spawn","who":"hound","fresh":true},{"op":"spawn","who":"anvil","fresh":true}]},{"id":"t8","kind":"clear","text":"Focus fire with Cole: the light frame","foes":["hound"],"keep":["candle","candle2"],"pause":1,"again":[{"op":"spawn","who":"hound","at":[97.6,208.6,1.67],"fresh":true}]},{"id":"t9","kind":"clear","text":"The heavy frame: break it, then punish it","foes":["anvil"],"keep":["candle","candle2"],"pause":2,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"anvil","at":[158.8,188.2,3.79],"fresh":true}]},{"id":"t10","kind":"act","on":"scene-end:outro","text":"Hold position","pause":2}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":65000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"The Escort","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 2","name":"The Escort"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-bloomquarry-0","title":"Bloomquarry","gate":{"completed":"sk_py0pw5ufz7-level-escort-0"},"src":"levels/sk_py0pw5ufz7-level-bloomquarry-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-bloomquarry-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:dock","text":"Docking at Bloomquarry"},{"id":"t2","kind":"act","on":"garage:sortie","text":"Fit your frame in the hangar"}],"say":"line","quiet":true},{"kind":"fail-on-death","of":"body"}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"},{"slice":"parts"},{"slice":"wallet"}],"produces":{"events":[{"type":"setFlag","slice":"hangar"},{"type":"consume","slice":"wallet"},{"type":"grant","slice":"parts"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"Bloomquarry","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 3","name":"Bloomquarry"}},"on":{"objectives:done":{"end":"success"},"dead":{"end":"fail"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"}],"presets":{"default":{}}}},{"ref":"sk_py0pw5ufz7-level-prospect-0","title":"X2-A78","gate":{"completed":"sk_py0pw5ufz7-level-bloomquarry-0"},"src":"levels/sk_py0pw5ufz7-level-prospect-0.html","contract":{"levelRef":"sk_py0pw5ufz7-level-prospect-0","mechanics":[{"kind":"objectives","tasks":[{"id":"t1","kind":"act","on":"scene-end:opening","text":"Stand by"},{"id":"t2","kind":"clear","text":"Clear the drone picket","foes":["pickets-1","pickets-2","pickets-3","pickets-4","pickets-5"],"pause":1,"ops":[{"op":"unhold","who":"cole"}],"again":[{"op":"spawn","who":"pickets-1","at":[-132.86,-67.16,0.37],"fresh":true},{"op":"spawn","who":"pickets-2","at":[-158.76,-22.94,12.32],"fresh":true},{"op":"spawn","who":"pickets-3","at":[-52.61,18.97,14.88],"fresh":true},{"op":"spawn","who":"pickets-4","at":[-148.1,-44.61,4.48],"fresh":true},{"op":"spawn","who":"pickets-5","at":[-26.26,-5.83,7.32],"fresh":true}]},{"id":"t3","kind":"clear","text":"Clear the refinery's escort","foes":["crawlers-1","crawlers-2","crawlers-3","crawlers-4","crawlers-5","crawlers-6","jackals-1","jackals-2","jackals-3"],"pause":2,"again":[{"op":"spawn","who":"crawlers-1","at":[38.21,218.88,4.75],"fresh":true},{"op":"spawn","who":"crawlers-2","at":[54.87,201.78,5.88],"fresh":true},{"op":"spawn","who":"crawlers-3","at":[126.99,155.4,24.64],"fresh":true},{"op":"spawn","who":"crawlers-4","at":[136.45,103.96,7.44],"fresh":true},{"op":"spawn","who":"crawlers-5","at":[74.36,67.28,6.38],"fresh":true},{"op":"spawn","who":"crawlers-6","at":[81.4,71.9,6.46],"fresh":true},{"op":"spawn","who":"jackals-1","at":[-106.42,209.9,1.17],"fresh":true},{"op":"spawn","who":"jackals-2","at":[-111.8,143.85,-0.09],"fresh":true},{"op":"spawn","who":"jackals-3","at":[-86.21,119.97,3.13],"fresh":true}]},{"id":"t4","kind":"reach","text":"Close on the refinery","at":[-4.4,143.32,5.98],"radius":40,"planar":true},{"id":"t5","kind":"act","on":"scene-end:fortress","text":"Stand by","ops":[{"op":"spawn","who":"refinery-gun-1","fresh":true},{"op":"spawn","who":"refinery-gun-2","fresh":true},{"op":"spawn","who":"refinery-gun-3","fresh":true},{"op":"spawn","who":"refinery-gun-4","fresh":true},{"op":"spawn","who":"refinery-cell-1","fresh":true},{"op":"spawn","who":"refinery-cell-2","fresh":true},{"op":"spawn","who":"refinery-cell-3","fresh":true},{"op":"spawn","who":"refinery-shell","fresh":true}]},{"id":"t6","kind":"clear","text":"Knock out its guns","foes":["refinery-gun-1","refinery-gun-2","refinery-gun-3","refinery-gun-4"],"pause":1,"ops":[{"op":"expose","who":"refinery-gun-1"},{"op":"expose","who":"refinery-gun-2"},{"op":"expose","who":"refinery-gun-3"},{"op":"expose","who":"refinery-gun-4"}],"again":[{"op":"spawn","who":"refinery-gun-1","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-2","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-3","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-gun-4","at":[-4.4,208.6,2.61],"fresh":true}]},{"id":"t7","kind":"clear","text":"Its power cells: shut fortress mode down","foes":["refinery-cell-1","refinery-cell-2","refinery-cell-3"],"pause":2,"ops":[{"op":"expose","who":"refinery-cell-1"},{"op":"expose","who":"refinery-cell-2"},{"op":"expose","who":"refinery-cell-3"}],"again":[{"op":"spawn","who":"refinery-cell-1","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-cell-2","at":[-4.4,208.6,2.61],"fresh":true},{"op":"spawn","who":"refinery-cell-3","at":[-4.4,208.6,2.61],"fresh":true}]},{"id":"t8","kind":"hold","text":"Hold the refinery while the boarding crew goes in","seconds":25,"ops":[{"op":"spawn","who":"wasps-1","fresh":true},{"op":"spawn","who":"wasps-2","fresh":true},{"op":"spawn","who":"wasps-3","fresh":true}]},{"id":"t9","kind":"act","on":"scene-end:captured","text":"Hold position","pause":1}],"say":"line","quiet":true,"retry":true}],"fall":{"mode":"respawn"},"consumes":[{"slice":"hangar"}],"wins":[{"type":"grant","slice":"wallet","item":"usd","count":120000}],"produces":{"events":[{"type":"grant","slice":"wallet"}],"results":["success","fail","abort"]},"title":"Warlords of Mars","name":"X2-A78","noun":"Mission","look":{"ink":"#e9edee","panel":"#0d1114","line":"#5d6a70","accent":"#9fd2d6","accent2":"#e3c98a","harm":"#e0634f"},"opening":{"title":"Warlords of Mars","chapter":{"label":"Chapter 4","name":"X2-A78"}},"on":{"objectives:done":{"end":"success"}},"audits":[],"keep":[{"var":"__obj","label":"Tasks met","best":"high"},{"var":"__obj_downs","label":"Foes down","best":"high"},{"var":"__obj_time","label":"Time","best":"low","unit":"s"},{"var":"__obj_retries","label":"Retries","best":"low"}],"presets":{"default":{}}}}],"theme":{"accent":"#42aadd","accent2":"#99bfff","ink":"#fbf0df","bg":"#051119","panel":"#091a24","line":"#234456"},"playtest":false,"startLevel":null,"screens":"assets/sk_py0pw5ufz7-cue-menu.wav","wire":{"version":1,"ready":"game-ready","init":"game-init","outcome":"game-outcome","audio":"game-audio","pause":"game-pause","controls":"game-controls","menu":"game-menu","gamepad":"game-gamepad","seats":"game-seats","shown":"game-shown","loading":"game-loading","cardDone":"game-card-done","sceneEnd":"game-scene-end"},"pauseButtons":[9],"front":{"art":null,"layout":"center","tagline":"The belt's rocks, pushed home by the company's frames","menu":["continue","play","levels","options"],"credits":null,"end":{"text":"End of the prologue","credits":false}},"stage":{"card":"hero-pose","titleArt":{"locales":{"en":"assets/ui/title.webp"},"effect":"sheen","entrance":"impact"},"title":"Warlords of Mars","ground":"theme","behind":true,"frames":{"wide":{"title":{"box":[6,20,42,27],"align":"start","size":"huge"},"subjects":[[50,4,46,96]]},"tall":{"title":{"box":[6,6,88,16],"align":"center","size":"huge"},"subjects":[[10,14,80,56]]}},"anchors":["bottom"],"motion":[{"part":"ground","enter":"fade","at":0},{"part":"title","enter":"letters","at":120},{"part":"subject","enter":"rise","at":360},{"part":"tagline","enter":"fade","at":720},{"part":"menu","enter":"stagger","at":860}],"plates":[],"background":"assets/ui/sunrise.webp"},"flow":{"start":"title","home":"title","steps":{"title":{"kind":"screen","screen":"title","on":{"continue":"$continue","play":"$first","levels":"levels","options":"options"}},"options":{"kind":"screen","screen":"options","on":{"back":"title"}},"levels":{"kind":"screen","screen":"levels","on":{"pick":"$picked","back":"title"}},"play":{"kind":"level","level":"$any","on":{"won":[{"when":"complete","go":"end"},"result"],"lost":"result","left":"result"}},"result":{"kind":"screen","screen":"result","on":{"next":"$next","again":"$again","home":"title"}},"end":{"kind":"screen","screen":"end","on":{"done":"title"}}}},"mana":{"spec":{"screens":{"attract":{"use":"attract-screen","props":{"title":{"bind":"ui.title"},"prompt":{"bind":"ui.press"},"then":{"emit":"press"}}},"title":{"use":"title-screen","props":{"title":{"bind":"ui.title"},"subtitle":{"bind":"ui.tagline"},"items":{"bind":"ui.menu"},"version":{"bind":"ui.version"},"bare":true}},"levels":{"use":"screen","props":{"place":"full","title":{"bind":"ui.levelsTitle"}},"on":{"back":{"back":true}},"children":[{"use":"split","children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"list","id":"modes","props":{"rows":{"bind":"ui.levels"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]},{"use":"window","children":[{"use":"stack","children":[{"use":"image","props":{"label":{"pick":"modes.id"}}},{"use":"text","props":{"value":{"pick":"modes.name"},"role":"title"}},{"use":"text","props":{"value":{"pick":"modes.about"}}}]}]}]},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]},"options":{"use":"options-screen","props":{"title":{"bind":"ui.optionsTitle"},"sections":[{"label":"Audio","fields":[{"kind":"toggle","label":"Sound","var":"ui.settings.sound"}]}]}},"credits":{"use":"screen","props":{"title":{"bind":"ui.title"},"place":"center"},"children":[{"use":"window","children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"bind":"ui.credits"},"row":{"use":"stack","props":{"gap":"tight"},"children":[{"use":"text","props":{"value":{"item":"role"},"role":"label"}},{"use":"text","props":{"value":{"item":"names"}}}]}}},{"use":"button","props":{"label":{"word":"done"}},"on":{"accept":{"emit":"done"}}}]}]}]},"end":{"use":"screen","props":{"place":"center"},"children":[{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"text","props":{"value":{"bind":"ui.endMark"},"role":"heading"}},{"use":"text","props":{"value":{"bind":"ui.endText"},"role":"display"}},{"use":"text","props":{"value":{"bind":"ui.title"},"role":"caption"}},{"use":"button","props":{"label":{"word":"continue"}},"on":{"accept":{"emit":"done"}}}]}]},"result":{"use":"results-screen","props":{"outcome":{"bind":"ui.result.outcome"},"stats":{"bind":"ui.result.stats"},"rank":{"bind":"ui.result.rank"},"items":{"bind":"ui.result.items"},"bare":{"bind":"ui.result.bare"}}},"pause":{"use":"pause-menu","props":{"title":{"bind":"ui.pause.title"},"sub":{"bind":"ui.pause.sub"},"items":{"bind":"ui.pause.items"},"aside":{"bind":"ui.pause.aside"}}},"controls":{"use":"screen","props":{"title":{"bind":"ui.pause.controlsTitle"},"layer":"modal","place":"left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"bind":"ui.pause.rows"},"row":{"use":"stack","props":{"dir":"row","align":"center","gap":"normal"},"children":[{"use":"badge","props":{"value":{"item":"keys"},"variant":"strong"}},{"use":"text","props":{"value":{"item":"does"}}}]}}},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}]}]},"loading":{"use":"loading-screen","props":{"place":{"bind":"ui.load.place"},"progress":{"bind":"ui.load.progress"},"step":{"bind":"ui.load.step"},"ready":{"bind":"ui.load.ready"},"auto":true,"then":{"emit":"loaded"}}}},"hud":{"use":"hud","children":[{"use":"region","props":{"at":"center","variant":"bare"},"children":[{"use":"moments","props":{"rows":{"bind":"ui.moments"},"as":"banner","hold":1.6,"read":0.6}}]},{"use":"region","props":{"at":"top-right","variant":"bare"},"when":{"bind":"ui.playing"},"children":[{"use":"button","props":{"label":"☰"},"on":{"accept":{"emit":"pause:open"}}}]}]},"languages":{"en":{"levels":"Mission board","options":"Systems","about.sk_py0pw5ufz7-level-survey-0":"Scan three rocks and set the Roman Candles with Cole.","about.sk_py0pw5ufz7-level-escort-0":"Keep the Candles burning as the Iron Rose moves the tow.","about.sk_py0pw5ufz7-level-bloomquarry-0":"Spend your pay and refit the frame at the company yard.","about.sk_py0pw5ufz7-level-prospect-0":"Find Rock Hydra’s mobile refinery and bring it back intact."}},"defs":{"attract-screen":{"params":["title","prompt","then","letters"],"node":{"use":"screen","props":{"layer":"overlay","place":"center","press":"any"},"children":[{"use":"image","props":{"label":{"word":"keyArt"},"ratio":"backdrop"}},{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"text","props":{"value":{"param":"title"},"role":"display","letters":{"param":"letters"}}},{"use":"button","props":{"label":{"param":"prompt"}},"on":{"accept":{"param":"then"}}}]}]}},"title-screen":{"params":["title","subtitle","items","version","letters","bare"],"node":{"use":"screen","props":{"layer":"overlay","place":"left"},"children":[{"use":"image","props":{"label":{"word":"keyArt"},"ratio":"backdrop"}},{"use":"stack","props":{"gap":"loose","align":"start"},"children":[{"use":"stack","props":{"gap":"tight","align":"start"},"children":[{"use":"text","props":{"value":{"param":"title"},"role":"display","letters":{"param":"letters"}}},{"use":"text","props":{"value":{"param":"subtitle"},"role":"label"}}]},{"use":"window","props":{"variant":"ghost"},"unless":{"param":"bare"},"children":[{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]},{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}},"when":{"param":"bare"}}]},{"use":"region","props":{"at":"bottom-left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"text","props":{"value":{"param":"version"},"role":"caption"}}]}]}]}},"loading-screen":{"params":["place","progress","step","tips","tip","ready","error","auto","then","retry","quit","cancel"],"node":{"use":"screen","props":{"layer":"overlay","place":"full"},"children":[{"use":"stack","props":{"gap":"loose"},"children":[{"use":"image","props":{"label":{"word":"keyArtPlace"},"ratio":"banner"}},{"use":"stack","props":{"gap":"tight"},"children":[{"use":"text","props":{"value":{"word":"loading"},"role":"heading"}},{"use":"text","props":{"value":{"param":"place"},"role":"title"}}]},{"use":"loader","props":{"progress":{"param":"progress"},"step":{"param":"step"},"tips":{"param":"tips"},"tip":{"param":"tip"},"ready":{"param":"ready"},"error":{"param":"error"},"auto":{"param":"auto"}},"on":{"done":{"param":"then"}}},{"use":"stack","props":{"dir":"row","gap":"normal"},"unless":{"param":"error"},"children":[{"use":"stack","unless":{"param":"auto"},"children":[{"use":"button","props":{"label":{"word":"continue"}},"when":{"param":"ready"},"on":{"accept":{"param":"then"}}}]}]},{"use":"stack","props":{"dir":"row","gap":"normal"},"when":{"param":"error"},"children":[{"use":"button","props":{"label":{"word":"retry"}},"on":{"accept":{"param":"retry"}}},{"use":"button","props":{"label":{"word":"quitToTitle"}},"on":{"accept":{"param":"quit"}}}]}]}],"on":{"back":[{"param":"cancel"}]}}},"mode-select":{"params":["title","modes"],"node":{"use":"screen","props":{"title":{"param":"title"},"place":"full"},"children":[{"use":"split","children":[{"use":"window","props":{"title":{"word":"modes"}},"children":[{"use":"list","id":"modes","props":{"rows":{"param":"modes"},"row":{"use":"stack","props":{"dir":"row","align":"apart"},"children":[{"use":"text","props":{"value":{"item":"name"},"role":"heading"}},{"use":"badge","props":{"value":{"item":"players"}}}]}},"on":{"accept":{"item":"then"}}}]},{"use":"window","children":[{"use":"stack","children":[{"use":"image","props":{"label":{"pick":"modes.name"}}},{"use":"text","props":{"value":{"pick":"modes.name"},"role":"title"}},{"use":"text","props":{"value":{"pick":"modes.about"}}},{"use":"stat","props":{"label":{"word":"players"},"value":{"pick":"modes.players"}}}]}]}]},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}},"pause-menu":{"params":["title","sub","items","aside"],"node":{"use":"screen","props":{"title":{"param":"title"},"layer":"modal","place":"left"},"children":[{"use":"window","props":{"variant":"ghost"},"children":[{"use":"stack","children":[{"use":"text","props":{"value":{"param":"sub"},"role":"label"},"when":{"param":"sub"}},{"use":"list","id":"pause","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]}]},{"use":"region","props":{"at":"right","variant":"bare"},"when":{"param":"aside"},"children":[{"use":"stack","props":{"gap":"loose","align":"end"},"children":[{"use":"each","props":{"rows":{"param":"aside"},"row":{"use":"stack","props":{"gap":"tight","align":"end"},"children":[{"use":"text","props":{"value":{"item":"label"},"role":"caption"}},{"use":"text","props":{"value":{"item":"value"},"role":"heading"}}]}}}]}]},{"use":"legend","props":{"rows":[{"action":"accept","label":{"word":"select"}},{"action":"back","label":{"word":"resume"}}]}}]}},"options-screen":{"params":["title","sections"],"node":{"use":"screen","props":{"title":{"param":"title"},"layer":"modal","place":"center"},"children":[{"use":"window","children":[{"use":"stack","children":[{"use":"tabs","props":{"pages":{"param":"sections"},"page":{"use":"each","props":{"rows":{"item":"fields"},"row":{"use":"field","props":{"kind":{"item":"kind"},"label":{"item":"label"},"value":{"bind":{"item":"var"}},"options":{"item":"options"},"min":{"item":"min"},"max":{"item":"max"},"step":{"item":"step"},"keys":{"item":"keys"}}}}}}},{"use":"language"},{"use":"stack","props":{"dir":"row"},"children":[{"use":"button","props":{"label":{"word":"resetDefaults"}},"on":{"accept":{"emit":"options:reset"}}},{"use":"button","props":{"label":{"word":"back"}},"on":{"accept":{"back":true}}}]}]}]},{"use":"legend","props":{"rows":[{"actions":["left","right"],"label":{"word":"change"}},{"actions":["tabPrev","tabNext"],"label":{"word":"tabs"}},{"action":"back","label":{"word":"back"}}]}}]}},"results-screen":{"params":["outcome","stats","rank","items","bare"],"node":{"use":"screen","props":{"layer":"modal","place":"center"},"children":[{"use":"stack","props":{"align":"center","gap":"loose"},"children":[{"use":"banner","props":{"value":{"param":"outcome"}}},{"use":"window","unless":{"param":"bare"},"children":[{"use":"stack","children":[{"use":"each","props":{"rows":{"param":"stats"},"row":{"use":"stat","props":{"label":{"item":"label"},"value":{"item":"value"},"count":true}}}},{"use":"divider","when":{"param":"rank"}},{"use":"stack","props":{"dir":"row","align":"apart"},"when":{"param":"rank"},"children":[{"use":"text","props":{"value":{"word":"rank"},"role":"heading"}},{"use":"badge","props":{"value":{"param":"rank"},"variant":"stamp"}}]}]}]},{"use":"window","props":{"variant":"ghost"},"children":[{"use":"list","props":{"rows":{"param":"items"},"variant":"menu"},"on":{"accept":{"item":"then"}}}]}]}]}}}},"glyphs":{"keys":{"up":"↑","down":"↓","left":"←","right":"→","accept":"Enter","back":"Esc","tabNext":"]","tabPrev":"[","moveForward":"W","moveBack":"S","turnLeft":"A","turnRight":"D","strafeLeft":"Q","strafeRight":"E","jump":"Space","descend":"Shift","kneel":"X","boost":"F","walk":"Z","tackle":"Shift","special":"Q","guard":"Shift","modifier":"Ctrl","cycleWeapon":"R","weapon1":"1","weapon2":"2","weapon3":"3","weapon4":"4","weapon5":"5","missile":"R","flare":"X","lock":"C","swapSuit":"T","transform":"B","aiToggle":"G","reverseView":"V","spectateNext":"Tab","spectateLock":"F","pause":"Esc","useItem":"F","interact":"E"},"pad":{"xbox":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"A","back":"B","tabNext":"RB","tabPrev":"LB","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"A","kneel":"B","boost":"LT","tackle":"Y","fire":"RT","light":"X","heavy":"Y","special":"B","guard":"LB","modifier":"RT","cycleWeapon":"RB","missile":"RB","flare":"LB","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"select","reverseView":"D-pad ↓","spectateNext":"RB","spectateLock":"A","pause":"start","useItem":"X","interact":"X"},"playstation":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"✕","back":"◯","tabNext":"R1","tabPrev":"L1","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"✕","kneel":"◯","boost":"L2","tackle":"△","fire":"R2","light":"□","heavy":"△","special":"◯","guard":"L1","modifier":"R2","cycleWeapon":"R1","missile":"R1","flare":"L1","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"share","reverseView":"D-pad ↓","spectateNext":"R1","spectateLock":"✕","pause":"options","useItem":"□","interact":"□"},"nintendo":{"up":"D-pad ↑","down":"D-pad ↓","left":"D-pad ←","right":"D-pad →","accept":"A","back":"B","tabNext":"R","tabPrev":"L","moveForward":"left stick ↑","moveBack":"left stick ↓","turnLeft":"left stick ←","turnRight":"left stick →","lookUp":"right stick ↑","lookDown":"right stick ↓","lookLeft":"right stick ←","lookRight":"right stick →","jump":"B","kneel":"A","boost":"ZL","tackle":"X","fire":"ZR","light":"Y","heavy":"X","special":"A","guard":"L","modifier":"ZR","cycleWeapon":"R","missile":"R","flare":"L","lock":"R3","swapSuit":"D-pad ↑","transform":"L3","aiToggle":"−","reverseView":"D-pad ↓","spectateNext":"R","spectateLock":"B","pause":"+","useItem":"Y","interact":"Y"}},"xr":{"up":"right thumbstick ↑","down":"right thumbstick ↓","left":"right thumbstick ←","right":"right thumbstick →","accept":"A","back":"B","tabNext":"right grip","tabPrev":"left grip","moveForward":"left thumbstick ↑","moveBack":"left thumbstick ↓","turnLeft":"right thumbstick ←","turnRight":"right thumbstick →","strafeLeft":"left thumbstick ←","strafeRight":"left thumbstick →","jump":"A","kneel":"B","boost":"left trigger","tackle":"X","fire":"right trigger","cycleWeapon":"right grip","lock":"right thumbstick click","swapSuit":"Y","interact":"left grip"}},"controls":{"keys":{"ArrowUp":"up","KeyW":"up","ArrowDown":"down","KeyS":"down","ArrowLeft":"left","KeyA":"left","ArrowRight":"right","KeyD":"right","Enter":"accept","Space":"accept","Escape":"back","Backspace":"back","BracketRight":"tabNext","BracketLeft":"tabPrev","KeyE":"accept","Numpad8":"up","Shift+Tab":"up","Numpad2":"down","Tab":"down","Numpad4":"left","Numpad6":"right","NumpadEnter":"accept","Numpad5":"accept","Numpad0":"back","PageDown":"tabNext","NumpadAdd":"tabNext","PageUp":"tabPrev","NumpadSubtract":"tabPrev"},"pad":{"xbox":{"b":{"0":"accept","1":"back","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]},"playstation":{"b":{"0":"accept","1":"back","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]},"nintendo":{"b":{"0":"back","1":"accept","2":"accept","4":"tabPrev","5":"tabNext","12":"up","13":"down","14":"left","15":"right"},"a":[[1,-1,"up"],[1,1,"down"],[0,-1,"left"],[0,1,"right"]]}}}}}, K);
 </script>
-</body></html>
+<script>(function installLevelHud(css) {
+  const frame = document.getElementById('frame');
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument;
+    if (!doc?.head || doc.URL === 'about:blank') return;
+    const sheet = doc.createElement('style');
+    sheet.dataset.manaHud = 'game';
+    sheet.textContent = css;
+    doc.head.appendChild(sheet);
+  });
+})("/* Frame instruments and radio. Keep the live reticle, placement and meter values. */\n#moj-mana-hud .mana-region[data-variant=scrim]:has(.mana-counter,.mana-bar),\n#moj-mana-talk .mana-window {\n  background:linear-gradient(110deg,#04101deb,#112330c9);\n  border-left:3px solid #ff753b;\n  box-shadow:inset 0 1px #8dc9e555,0 2px 12px #02091155;\n  color:#fff5de;\n  font-family:\"Courier New\",monospace;\n  padding:.36em .65em;\n}\n#moj-mana-hud .mana-counter {font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em}\n#moj-mana-hud .mana-counter .mana-label,#moj-mana-talk .mana-title {color:#ffad72;text-transform:uppercase;letter-spacing:.08em}\n#moj-mana-hud .mana-region .mana-track i {background-image:repeating-linear-gradient(90deg,transparent 0 13px,#08131d 13px 15px)}\n#moj-mana-talk .mana-window {border-top:1px solid #ff753b}\n")</script></body></html>

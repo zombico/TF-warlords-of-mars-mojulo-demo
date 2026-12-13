@@ -77,3 +77,11 @@ figures are cached after that.
 - `media/`: the images on this page.
 
 Game ref `sk_py0pw5ufz7-game`.
+
+### Rebuilding the illustrated menus
+
+The checked-in game runs as a static site. The transparent title, scenery and per-level illustrations are packaged in `assets/ui/`. The mappings in `recipe/ui.json` use paths relative to the exported page. Mana draws the text, controls and progress.
+
+To repaint the current export, run `node build-ui.mjs ../mojulo` from this folder with Mojulo's `1212-astra-recos-mana-ui` branch. The script reads the resolved contracts and media paths from the current `game.html`, checks the flow and rewrites only that page. After a fresh game export, keep the illustration folder and run the script again.
+
+Each destination has a preview and loading image. Edit the English menu names and notes in `recipe/ui.json`. The level lock and completion messages take priority over those notes. The shared Mana layout uses the palette in `assets/ui/menus.css` and the crest in `assets/ui/crest.webp`. The shell applies `assets/ui/hud.css` to same-origin levels as they load. Run the build command after edits to either sheet.
