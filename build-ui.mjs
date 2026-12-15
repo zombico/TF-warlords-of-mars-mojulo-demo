@@ -14,6 +14,17 @@ function config(html) {
 const c = config(readFileSync('game.html', 'utf8'));
 const { direction, background, titleArt, art, words } = JSON.parse(readFileSync('recipe/ui.json'));
 for (const path of ['assets/ui/crest.webp', 'assets/ui/hud.css', background, ...Object.values(titleArt.locales), ...Object.values(art).map(a => a.image)]) accessSync(path);
+// Use the compiled level contracts, including objectives and result events.
+// Keep each published ref and gate stable so existing saves can still progress.
+for (const level of c.levels) {
+  const src = 'levels/' + level.ref + '.html';
+  const page = readFileSync(src, 'utf8');
+  const line = page.split('\n').find(s => s.startsWith('const __GAME = '));
+  assert.ok(line, src);
+  level.contract = JSON.parse(line.slice('const __GAME = '.length, line.lastIndexOf('}') + 1));
+  assert.equal(level.contract.levelRef, level.ref);
+  level.src = src + '?v=1215-survey';
+}
 const game = structuredClone(c.manifest);
 game.front.stage = { composition: 'hero-pose', ...game.front.stage, direction };
 game.ui.languages = { ...game.ui.languages, en: words };
