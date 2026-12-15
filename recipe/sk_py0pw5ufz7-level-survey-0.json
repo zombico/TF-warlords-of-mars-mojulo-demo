@@ -92,21 +92,6 @@
         ],
         "density": 0.16
       }
-    },
-    "palette": {
-      "intent": "a charcoal asteroid under a black sky, one warm accent",
-      "key": "low",
-      "heat": -0.1,
-      "weight": 0.5,
-      "activity": -0.4,
-      "scheme": "mono-accent",
-      "hues": {
-        "rock": 30
-      },
-      "lock": {
-        "accent": "#d07a2a"
-      },
-      "seed": 1281471290
     }
   },
   "title": "Warlords of Mars · The Survey",
@@ -114,7 +99,8 @@
     "frame-vanguard": {
       "assault": {
         "build": "vanguard",
-        "palette": "federation"
+        "palette": "foundry",
+        "profile": "survey"
       }
     },
     "unit-gnat": {
@@ -158,7 +144,9 @@
           "backR": "ms-hornet",
           "backL": "pc-arc"
         },
-        "palette": "federation"
+        "palette": "signal",
+        "profile": "command",
+        "wear": "battered"
       }
     },
     "prop-candle": {
@@ -242,40 +230,17 @@
             "color": 16748624
           },
           "backR": {
-            "id": "ms-hornet",
-            "name": "Hornet",
-            "kind": "missiles",
-            "fire": "semi",
-            "damage": 260,
-            "mag": 96,
-            "reload": 0,
-            "cooldown": 2.6,
-            "speed": 180,
-            "range": 520,
-            "splash": 4,
-            "salvo": 4,
-            "homing": 2.4,
-            "stagger": 0.1,
-            "handling": "free",
-            "color": 16756832
-          },
-          "backL": {
-            "id": "gc-mortar",
-            "name": "Mortar",
-            "kind": "grenade",
-            "fire": "semi",
-            "damage": 1800,
-            "mag": 20,
-            "reload": 0,
-            "cooldown": 3.4,
-            "speed": 200,
-            "range": 480,
-            "splash": 14,
-            "stagger": 0.6,
-            "handling": "brace",
-            "brace": 0.9,
-            "wind": 0.9,
-            "color": 16744512
+            "id": "survey-cutter",
+            "kind": "cutter",
+            "name": "Mining laser",
+            "fire": "beam",
+            "burn": 4,
+            "cool": 2.5,
+            "vent": 3,
+            "power": 950,
+            "range": 320,
+            "mag": 9999,
+            "reload": 0
           }
         },
         "edge": {
@@ -2039,7 +2004,28 @@
     "shoulder": 2.2,
     "lerp": 9,
     "pitchFollow": 0.8,
-    "mouseLook": true
+    "mouseLook": true,
+    "frameKit": "survey",
+    "scanTimes": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      10,
+      10,
+      null,
+      null,
+      10,
+      null,
+      null,
+      null,
+      null
+    ],
+    "frameDirection": "cinematic",
+    "surveyIntro": true
   },
   "events": {
     "hud": [],
@@ -3213,7 +3199,7 @@
       },
       "l1-hold": {
         "who": "cole",
-        "text": "That's the frame. Back in the ring: fifteen seconds while it reads the rock and confirms the hit."
+        "text": "That's the frame. Back in the ring: ten seconds while it reads the rock and confirms the hit."
       },
       "l1-wait1": {
         "who": "cole",
@@ -3229,7 +3215,7 @@
       },
       "l1-beacon2": {
         "who": "cole",
-        "text": "Beacon two is yours alone: hit it, hold fifteen seconds. I'm staying with the samples."
+        "text": "Beacon two is yours alone: hit it, hold ten seconds. I'm staying with the samples."
       },
       "l1-wait3": {
         "who": "cole",
@@ -3265,7 +3251,7 @@
       },
       "l1-shoulders": {
         "who": "cole",
-        "text": "Now. Shoulders: left and right."
+        "text": "Hold either shoulder for the mining laser. Release before it overheats."
       },
       "l1-callin": {
         "who": "cole",
@@ -13901,14 +13887,7 @@
             }
           },
           {
-            "shot": {
-              "frame": "corner",
-              "on": [
-                "player",
-                "cole"
-              ],
-              "move": "track"
-            }
+            "wait": 3
           },
           {
             "do": [
@@ -13916,56 +13895,20 @@
                 "walk": {
                   "who": "player",
                   "to": "t8",
-                  "speed": 9
+                  "speed": 5.2
                 }
               },
               {
                 "walk": {
                   "who": "cole",
                   "to": "cole-post",
-                  "speed": 9
+                  "speed": 4.55
                 }
               }
             ]
           },
           {
-            "line": {
-              "who": "cole",
-              "say": "Barren as they come. Doesn't look like much, does it?"
-            }
-          },
-          {
-            "line": {
-              "who": "cole",
-              "say": "It's worth more than it looks. Half the enterprises in the belt are tracking this rock, and Rock Hydra is closest."
-            }
-          },
-          {
-            "line": {
-              "who": "cole",
-              "say": "So we're here to survey it for minerals: verify what the long-range scans say, and keep the others off it while we do."
-            }
-          },
-          {
-            "line": {
-              "who": "cole",
-              "say": "The job's simple. Hit the beacons, run the survey, and hold fifteen seconds while it confirms the hit. Here's the first."
-            }
-          },
-          {
-            "until": {
-              "arrive": "player"
-            }
-          },
-          {
-            "do": [
-              {
-                "stop": "player"
-              },
-              {
-                "stop": "cole"
-              }
-            ]
+            "wait": 19
           }
         ]
       }
@@ -13990,71 +13933,7 @@
       }
     ],
     "ui": {
-      "ask": {},
-      "seed": 1885805342,
-      "guide": {
-        "register": 0,
-        "stop": "modern",
-        "dials": {
-          "type": "system",
-          "frame": "none",
-          "plate": "clear",
-          "surface": "overlay",
-          "layout": "fluid",
-          "motion": "ease",
-          "sound": "silent",
-          "cursor": "system",
-          "light": "unlit"
-        },
-        "font": "system",
-        "tokens": {
-          "accent": "#5fb0ff",
-          "accent2": "#e8b96a",
-          "ink": "#ffffff",
-          "bg": "#0b1220",
-          "panel": "#0c101a",
-          "line": "#2a3b58"
-        },
-        "border": null,
-        "pixel": 0,
-        "pace": "scan",
-        "sources": {
-          "register": "default",
-          "tokens": "default",
-          "dials": {
-            "type": "register",
-            "frame": "register",
-            "plate": "register",
-            "surface": "register",
-            "layout": "register",
-            "motion": "register",
-            "sound": "register",
-            "cursor": "register",
-            "light": "register"
-          },
-          "font": "register",
-          "border": "default",
-          "pixel": "default",
-          "pace": "default"
-        }
-      },
-      "motion": {
-        "snap": 3,
-        "punch": 6,
-        "roll": 24,
-        "shake": 13,
-        "pulse": 44,
-        "hold-fade": 62,
-        "slide": 14,
-        "sway": 118
-      },
-      "status": {
-        "guide": "proposed",
-        "motion": "proposed",
-        "parts": "proposed",
-        "layout": "proposed",
-        "wireframes": "proposed"
-      }
+      "seed": 804076290
     }
   },
   "figureGrade": "play",
@@ -14122,7 +14001,7 @@
               14.68
             ],
             "radius": 40,
-            "seconds": 15,
+            "seconds": 10,
             "planar": true,
             "found": "Carbonaceous rock: light, cheap, not worth the tow",
             "pause": 2
@@ -14137,7 +14016,7 @@
               -4.04
             ],
             "radius": 40,
-            "seconds": 15,
+            "seconds": 10,
             "planar": true,
             "found": "Nickel-iron: dense, a good keel for the tow",
             "pause": 3
@@ -14202,7 +14081,7 @@
               1.41
             ],
             "radius": 40,
-            "seconds": 15,
+            "seconds": 10,
             "planar": true,
             "found": "A platinum seam under the crust: this is the rock",
             "pause": 1
@@ -14210,7 +14089,7 @@
           {
             "id": "t13",
             "kind": "clear",
-            "text": "Four more drones: the shoulders",
+            "text": "Four drones • Try the mining laser",
             "foes": [
               "pair-1",
               "pair-2",
@@ -14470,11 +14349,12 @@
       "from": "modern",
       "name": "Field",
       "tokens": {
-        "ink": "#fbf0df",
-        "panel": "#091a24",
-        "line": "#234456",
-        "accent": "#42aadd",
-        "accent2": "#99bfff"
+        "ink": "#e9edee",
+        "panel": "#0d1114",
+        "line": "#5d6a70",
+        "accent": "#9fd2d6",
+        "accent2": "#e3c98a",
+        "harm": "#e0634f"
       },
       "frame": "hairline",
       "corner": "square",

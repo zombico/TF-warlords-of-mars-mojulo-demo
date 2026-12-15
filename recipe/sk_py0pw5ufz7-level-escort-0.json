@@ -92,21 +92,6 @@
         ],
         "density": 0.16
       }
-    },
-    "palette": {
-      "intent": "a charcoal crag in the belt under a black sky, one warm accent",
-      "key": "low",
-      "heat": -0.1,
-      "weight": 0.5,
-      "activity": -0.4,
-      "scheme": "mono-accent",
-      "hues": {
-        "rock": 30
-      },
-      "lock": {
-        "accent": "#d07a2a"
-      },
-      "seed": 36705458
     }
   },
   "title": "Warlords of Mars · The Escort",
@@ -114,7 +99,8 @@
     "frame-vanguard": {
       "assault": {
         "build": "vanguard",
-        "palette": "federation"
+        "palette": "foundry",
+        "profile": "survey"
       }
     },
     "unit-gnat": {
@@ -180,7 +166,9 @@
           "backR": "ms-hornet",
           "backL": "pc-arc"
         },
-        "palette": "federation"
+        "palette": "signal",
+        "profile": "command",
+        "wear": "battered"
       }
     },
     "prop-candle": {
@@ -270,40 +258,17 @@
             "color": 16748624
           },
           "backR": {
-            "id": "ms-hornet",
-            "name": "Hornet",
-            "kind": "missiles",
-            "fire": "semi",
-            "damage": 260,
-            "mag": 96,
-            "reload": 0,
-            "cooldown": 2.6,
-            "speed": 180,
-            "range": 520,
-            "splash": 4,
-            "salvo": 4,
-            "homing": 2.4,
-            "stagger": 0.1,
-            "handling": "free",
-            "color": 16756832
-          },
-          "backL": {
-            "id": "gc-mortar",
-            "name": "Mortar",
-            "kind": "grenade",
-            "fire": "semi",
-            "damage": 1800,
-            "mag": 20,
-            "reload": 0,
-            "cooldown": 3.4,
-            "speed": 200,
-            "range": 480,
-            "splash": 14,
-            "stagger": 0.6,
-            "handling": "brace",
-            "brace": 0.9,
-            "wind": 0.9,
-            "color": 16744512
+            "id": "survey-cutter",
+            "kind": "cutter",
+            "name": "Mining laser",
+            "fire": "beam",
+            "burn": 4,
+            "cool": 2.5,
+            "vent": 3,
+            "power": 950,
+            "range": 320,
+            "mag": 9999,
+            "reload": 0
           }
         },
         "edge": {
@@ -4104,7 +4069,21 @@
     "shoulder": 2.2,
     "lerp": 9,
     "pitchFollow": 0.8,
-    "mouseLook": true
+    "mouseLook": true,
+    "frameKit": "survey",
+    "scanTimes": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "frameDirection": "cinematic"
   },
   "events": {
     "hud": [
@@ -24396,71 +24375,7 @@
       }
     ],
     "ui": {
-      "ask": {},
-      "seed": 1885805342,
-      "guide": {
-        "register": 0,
-        "stop": "modern",
-        "dials": {
-          "type": "system",
-          "frame": "none",
-          "plate": "clear",
-          "surface": "overlay",
-          "layout": "fluid",
-          "motion": "ease",
-          "sound": "silent",
-          "cursor": "system",
-          "light": "unlit"
-        },
-        "font": "system",
-        "tokens": {
-          "accent": "#5fb0ff",
-          "accent2": "#e8b96a",
-          "ink": "#ffffff",
-          "bg": "#0b1220",
-          "panel": "#0c101a",
-          "line": "#2a3b58"
-        },
-        "border": null,
-        "pixel": 0,
-        "pace": "scan",
-        "sources": {
-          "register": "default",
-          "tokens": "default",
-          "dials": {
-            "type": "register",
-            "frame": "register",
-            "plate": "register",
-            "surface": "register",
-            "layout": "register",
-            "motion": "register",
-            "sound": "register",
-            "cursor": "register",
-            "light": "register"
-          },
-          "font": "register",
-          "border": "default",
-          "pixel": "default",
-          "pace": "default"
-        }
-      },
-      "motion": {
-        "snap": 3,
-        "punch": 6,
-        "roll": 24,
-        "shake": 13,
-        "pulse": 44,
-        "hold-fade": 62,
-        "slide": 14,
-        "sway": 118
-      },
-      "status": {
-        "guide": "proposed",
-        "motion": "proposed",
-        "parts": "proposed",
-        "layout": "proposed",
-        "wireframes": "proposed"
-      }
+      "seed": 804076290
     }
   },
   "figureGrade": "play",
@@ -25145,11 +25060,12 @@
       "from": "modern",
       "name": "Field",
       "tokens": {
-        "ink": "#fbf0df",
-        "panel": "#091a24",
-        "line": "#234456",
-        "accent": "#42aadd",
-        "accent2": "#99bfff"
+        "ink": "#e9edee",
+        "panel": "#0d1114",
+        "line": "#5d6a70",
+        "accent": "#9fd2d6",
+        "accent2": "#e3c98a",
+        "harm": "#e0634f"
       },
       "frame": "hairline",
       "corner": "square",
